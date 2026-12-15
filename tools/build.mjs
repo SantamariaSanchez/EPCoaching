@@ -551,7 +551,7 @@ for (const a of HELP_ARTICLES) {
       content: cardGrid(
         [
           { icon: "help", kicker: "Compte, abonnement, bug", title: "Assistance", text: "Une question sur ton compte ou un souci technique ? Une vraie personne te répond sous 48 heures ouvrées.", href: "LINK:support", more: "Ouvrir l'assistance" },
-          { icon: "target", kicker: "Coaching", title: "Audit stratégique offert", text: "30 minutes en tête-à-tête avec Emmanuel, gratuit. Tu repars avec un plan clair.", href: "LINK:audit", more: "Réserver mon audit" },
+          { icon: "target", kicker: "Coaching", title: "Audit Stratégique", text: "30 minutes en tête-à-tête avec Emmanuel, sans frais. Tu repars avec un plan clair.", href: "LINK:audit", more: "Réserver mon audit" },
           { icon: "users", kicker: "Recrutement", title: "Carrières", text: "Setter, closer, monteur, coach : découvre les postes ouverts chez EP Coaching.", href: "LINK:careers", more: "Voir les postes" },
         ],
         path,
@@ -560,7 +560,7 @@ for (const a of HELP_ARTICLES) {
     }),
     section({ eyebrow: "Réseaux", title: "Suis-moi au quotidien", intro: "Conseils, coulisses de ma préparation et de l'appli : tout passe d'abord par mes réseaux.", content: socialCards(), narrow: true }),
   ].join("\n");
-  emit({ path, title: "Contact", description: "Contacter EP Coaching : assistance, réservation de l'audit stratégique offert avec Emmanuel, carrières et réseaux sociaux.", body, crumbs: [HOME, ["Contact", path]], jsonld: [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact EP Coaching", url: canonical(path) }] });
+  emit({ path, title: "Contact", description: "Contacter EP Coaching : assistance, réservation de l'Audit Stratégique (sans frais) avec Emmanuel, carrières et réseaux sociaux.", body, crumbs: [HOME, ["Contact", path]], jsonld: [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact EP Coaching", url: canonical(path) }] });
 }
 
 {

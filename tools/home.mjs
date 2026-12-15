@@ -190,7 +190,7 @@ export function buildHome({ path, guides, features, news, faqAll, svgs, newsCard
     founder,
     section({ title: "Questions fréquentes", content: faqList(faq) + `<p class="center">${link("/faq/", "Toutes les questions", path, "btn-ghost")}</p>`, narrow: true }),
     finalCta,
-    `<div class="sticky-cta" aria-hidden="false"><span>Audit 30 min, offert</span><a class="btn-cta-primary" href="${LINKS.audit}">Réserver</a></div>`,
+    `<div class="sticky-cta" aria-hidden="false"><span>Audit Stratégique, 30 min, sans frais</span><a class="btn-cta-primary" href="${LINKS.audit}">Réserver</a></div>`,
   ].join("\n");
 
   return {
