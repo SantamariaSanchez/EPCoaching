@@ -73,7 +73,9 @@ function lint(path, html) {
   if (/\d\s?(€|euros?\b)/i.test(own)) throw new Error(`Prix interdit dans ${path}`);
 }
 
+const NOINDEX = new Set();
 function emit(page) {
+  if (page.noindex) NOINDEX.add(page.path);
   const html = pageHtml(page);
   lint(page.path, html);
   write(page.path, html);
@@ -173,24 +175,23 @@ for (const f of FEATURES) {
       <div class="hx-aura" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hx-copy">
         <h1>Tout ton suivi. Tout ton coaching. <span class="accent">Une seule appli.</span></h1>
-        <p class="page-lead">Ta séance, tes repas, ton bilan et tes progrès, au même endroit. Et pour les coachs, tout leur suivi client.</p>
-        <div class="cta-row"><a class="btn-cta-primary btn-cta-primary--lg" href="${LINKS.signupMember}">Essayer gratuitement</a><a class="btn-ghost" href="${resolve("/solutions/coachs/", path)}">Je suis coach</a></div>
+        <p class="page-lead">Ta séance, tes repas, ton bilan et tes progrès, au même endroit. Et un coach qui ajuste avec toi.</p>
+        <div class="cta-row"><a class="btn-cta-primary btn-cta-primary--lg" href="${LINKS.signupMember}">Essayer gratuitement</a><a class="btn-ghost" href="${LINKS.audit}">Réserver mon Audit Stratégique</a></div>
         <p class="hx-proof"><span>${icon("shield")} Gratuit, sans carte bancaire</span><span>${icon("map")} Données hébergées en Europe</span></p>
       </div>
-      <div class="phones">${phone("entrainement", "Écran Programme", path, "p-left", "", true)}${phone("aujourdhui", "Écran Aujourd'hui", path, "p-center", "", true)}${phone("clients", "Écran Clients côté coach", path, "p-right", "", true)}</div>
+      <div class="phones">${phone("entrainement", "Écran Programme", path, "p-left", "", true)}${phone("aujourdhui", "Écran Aujourd'hui", path, "p-center", "", true)}${phone("nutrition", "Écran Nutrition", path, "p-right", "", true)}</div>
     </section>`,
     logoMarquee(SVGS),
     section({
-      eyebrow: "Trois espaces",
-      title: `Une appli, <span class="accent">trois façons</span> de l'utiliser`,
+      eyebrow: "Deux façons",
+      title: `Seule ou <span class="accent">avec un coach</span>`,
       content: cardGrid(
         [
           { icon: "heart", kicker: "Gratuit", title: "Pour te suivre toi-même", text: "Programme, séances, repas, bilan, photos : tu progresses en autonomie, avec des outils de pro.", href: "/solutions/membres/" },
-          { icon: "users", kicker: "Coachs", title: "Pour coacher tes clients", text: "Fiches clients, priorités, boîte de réception, programmes, lives : ton métier dans une seule appli.", href: "/solutions/coachs/" },
-          { icon: "briefcase", kicker: "Entreprises", title: "Pour ton équipe", text: "Coachs, setters, closers, monteurs : chacun son espace, et la paie calculée seule.", href: "/solutions/equipes/" },
+          { icon: "users", kicker: "Avec Emmanuel", title: "Coaching 6 mois", text: "Programme, diète, check-in chaque semaine et corrections en vidéo, ajustés avec toi.", href: "/physique/" },
         ],
         path,
-        { cols: "3" }
+        { cols: "2" }
       ),
     }),
     `<div id="fonctionnalites"></div>`,
@@ -300,16 +301,20 @@ for (const s of SOLUTIONS) {
     faq.length ? section({ eyebrow: "Questions fréquentes", title: "Tes questions", content: faqList(faq), narrow: true }) : "",
     ctaBand({ title: `On <span class="accent">commence</span> ?`, text: "Inscription gratuite, en moins d'une minute.", primary: s.primary, secondary: { label: "Centre d'aide", href: "/aide/" }, path }),
   ].join("\n");
-  emit({ path, title: s.metaTitle, description: s.metaDesc, body, crumbs: [HOME, ["Solutions", "/solutions/"], [s.name, path]], jsonld: faq.length ? [faqJsonLd(faq)] : [] });
+  // Site public = coaching B2C (décision Notion 15/12/2026) : les pages pour
+  // coachs et équipes restent accessibles par lien direct, mais ne sont plus
+  // indexées ni listées dans le sitemap.
+  const b2b = s.slug === "coachs" || s.slug === "equipes";
+  emit({ path, title: s.metaTitle, description: s.metaDesc, body, crumbs: [HOME, ["Solutions", "/solutions/"], [s.name, path]], jsonld: faq.length ? [faqJsonLd(faq)] : [], noindex: b2b });
 }
 
 {
   const path = "/solutions/";
   const body = [
-    hero({ eyebrow: "Solutions", title: `Pour qui est <span class="accent">EP Coaching</span> ?`, lead: "Que tu veuilles progresser, coacher ou diriger une équipe, l'appli s'adapte à ton usage.", path }),
+    hero({ eyebrow: "Solutions", title: `Pour qui est <span class="accent">EP Coaching</span> ?`, lead: "Seule avec l'appli ou accompagnée par Emmanuel : choisis comment tu veux avancer.", path }),
     section({
       content: cardGrid(
-        SOLUTIONS.map((s) => ({ icon: s.slug === "membres" ? "heart" : s.slug === "coachs" ? "users" : "briefcase", kicker: s.eyebrow, title: s.name, text: esc(s.lead), href: `/solutions/${s.slug}/` }))
+        SOLUTIONS.filter((s) => s.slug === "membres").map((s) => ({ icon: s.slug === "membres" ? "heart" : s.slug === "coachs" ? "users" : "briefcase", kicker: s.eyebrow, title: s.name, text: esc(s.lead), href: `/solutions/${s.slug}/` }))
           .concat([{ icon: "target", kicker: "Accompagnement", title: "Coaching physique 1-to-1", text: "Un coach qui construit ton plan et l'ajuste avec toi, semaine après semaine.", href: "/physique/" }]),
         path,
         { cols: "2" }
@@ -497,22 +502,21 @@ for (const a of HELP_ARTICLES) {
   // Questions que les gens posent vraiment (pas de bourrage de noms : les variantes du nom
   // vivent dans le JSON-LD, invisibles pour le lecteur).
   const QUI = [
-    { q: "Qui est Emmanuel Santamaria Sanchéz ?", a: `Un coach sportif de ${F.age} ans, né en ${F.pays} et basé à ${F.ville}. Il a fondé EP Coaching et son appli, et aide les débutantes à perdre du gras et à atteindre leurs objectifs en 6 mois.` },
+    { q: "Qui est Emmanuel Santamaria Sanchéz ?", a: `Un coach sportif né en ${F.pays} et basé à ${F.ville}. Il a fondé EP Coaching et son appli, et aide les débutantes à perdre du gras et à atteindre leurs objectifs en 6 mois.` },
     { q: "Qu'est-ce que EP Coaching ?", a: "Un coaching en ligne de 6 mois en musculation et nutrition, et une appli pour suivre ses séances, ses repas et ses progrès." },
     { q: "Le coaching se fait à Annecy ou en ligne ?", a: "En ligne, partout en France. Le programme, la diète, le check-in de la semaine et les lives passent par l'appli." },
-    { q: "Comment commencer ?", a: "Par un audit de 30 minutes, offert, avec Emmanuel." },
+    { q: "Comment commencer ?", a: "Par un Audit Stratégique de 30 minutes avec Emmanuel, sans frais." },
   ];
   const body = [
-    hero({ eyebrow: `${F.age} ans · né en Colombie · Annecy, bientôt Paris`, title: `Emmanuel Santamaria Sanchéz, <span class="accent">coach sportif</span>`, lead: `J'aide les débutantes à perdre du gras en 6 mois.`, path, ctas: [{ label: "Réserver mon audit offert", href: "LINK:audit" }] }),
+    hero({ eyebrow: `Né en Colombie · Annecy, bientôt Paris`, title: `Emmanuel Santamaria Sanchéz, <span class="accent">coach sportif</span>`, lead: `J'aide les débutantes à perdre du gras en 6 mois.`, path, ctas: [{ label: "Réserver mon Audit Stratégique", href: "LINK:audit" }] }),
     section({
       title: `De ${F.naissance} à ${F.prochaineVille}`,
-      content: `<div class="split-about"><img src="${resolve("/assets/images/portrait_physique.jpg", path)}" alt="Emmanuel, coach sportif et fondateur d'EP Coaching" width="480" height="600" loading="lazy" class="about-photo" /><div class="prose"><p>Je suis né à ${F.naissance}, en ${F.pays}. J'ai ${F.age} ans, je vis à ${F.ville} et je pars bientôt à ${F.prochaineVille}.</p><p>J'ai créé EP Coaching et son appli.</p>${socialCards()}</div></div>`,
+      content: `<div class="split-about"><img src="${resolve("/assets/images/portrait_physique.jpg", path)}" alt="Emmanuel, coach sportif et fondateur d'EP Coaching" width="480" height="600" loading="lazy" class="about-photo" /><div class="prose"><p>Je suis né à ${F.naissance}, en ${F.pays}. Je vis à ${F.ville} et je pars bientôt à ${F.prochaineVille}.</p><p>J'ai créé EP Coaching et son appli.</p>${socialCards()}</div></div>`,
     }),
     section({
       title: "Les faits",
       content: `<dl class="facts">${[
         ["Nom", FOUNDER],
-        ["Âge", `${F.age} ans`],
         ["Né à", `${F.naissance}, ${F.region}, ${F.pays}`],
         ["Vit à", `${F.ville}, Haute-Savoie, puis ${F.prochaineVille}`],
         ["Métier", "Coach sportif en musculation et nutrition"],
@@ -522,12 +526,12 @@ for (const a of HELP_ARTICLES) {
       narrow: true,
     }),
     section({ title: "Questions fréquentes", content: faqList(QUI), narrow: true }),
-    ctaBand({ title: `On en parle <span class="accent">ensemble</span> ?`, text: "Audit de 30 minutes, offert.", primary: { label: "Réserver mon audit offert", href: "LINK:audit" }, secondary: { label: "Essayer l'appli", href: "LINK:signupMember" }, path }),
+    ctaBand({ title: `On en parle <span class="accent">ensemble</span> ?`, text: "Audit Stratégique de 30 minutes, sans frais.", primary: { label: "Réserver mon Audit Stratégique", href: "LINK:audit" }, secondary: { label: "Essayer l'appli", href: "LINK:signupMember" }, path }),
   ].join("\n");
   emit({
     path,
     title: "Emmanuel Santamaria Sanchéz, coach sportif et fondateur d'EP Coaching",
-    description: `Coach sportif de ${F.age} ans né à ${F.naissance} (Colombie), basé à Annecy et bientôt à Paris. Fondateur d'EP Coaching et de son appli.`,
+    description: `Coach sportif né à ${F.naissance} (Colombie), basé à Annecy et bientôt à Paris. Fondateur d'EP Coaching et de son appli.`,
     body,
     ogType: "profile",
     crumbs: [HOME, ["Emmanuel Santamaria Sanchéz", path]],
@@ -667,7 +671,7 @@ for (const a of HELP_ARTICLES) {
       content: `<div class="sitemap-grid">${[
         block("Principal", [["Accueil", "/"], ["Coaching", "/physique/"], ["Emmanuel Santamaria Sanchéz", "/a-propos/"], ["Contact", "/contact/"], ["Sécurité et données", "/securite/"]]),
         block("L'appli", [["Vue d'ensemble", "/appli/"], ...FEATURES.map((f) => [f.name, `/appli/${f.slug}/`])]),
-        block("Solutions", [["Toutes les solutions", "/solutions/"], ...SOLUTIONS.map((s) => [s.name, `/solutions/${s.slug}/`])]),
+        block("Solutions", [["Toutes les solutions", "/solutions/"], ...SOLUTIONS.filter((s) => s.slug === "membres").map((s) => [s.name, `/solutions/${s.slug}/`])]),
         block("Ressources", [["Toutes les ressources", "/ressources/"], ...GUIDE_CATS.map((c) => [c.name, `/ressources/${c.slug}/`])]),
         block("Actus", [["Toutes les actus", "/actus/"], ...NEWS_SORTED.map((n) => [n.title, `/actus/${n.slug}/`])]),
         block("Aide", [["Centre d'aide", "/aide/"], ["Questions fréquentes", "/faq/"], ...HELP_ARTICLES.map((a) => [a.title, `/aide/${a.slug}/`])]),
@@ -701,15 +705,14 @@ function ensureHead(html, path) {
 }
 
 function homeExtra(path) {
-  const featured = ["aujourdhui", "entrainement", "nutrition", "bilan", "agenda", "notes", "clients", "studio"];
-  const faq = FAQ_ALL.filter((f) => ["Qu'est-ce qu'EP Coaching ?", "Est-ce que l'appli est gratuite ?", "À qui s'adresse l'appli ?", "Que peut faire un coach dans EP Coaching ?", "Mes données sont-elles privées ?"].includes(f.q));
+  const featured = ["aujourdhui", "entrainement", "nutrition", "bilan", "agenda", "notes"];
+  const faq = FAQ_ALL.filter((f) => ["Qu'est-ce qu'EP Coaching ?", "Est-ce que l'appli est gratuite ?", "À qui s'adresse l'appli ?", "Mes données sont-elles privées ?"].includes(f.q));
   return `<!-- @home-extra (généré par tools/build.mjs, ne pas modifier à la main) -->
-    ${section({ eyebrow: "L'appli EP Coaching", title: `Tout ton suivi, <span class="accent">dans ta poche</span>`, intro: "Entraînement, nutrition, bilan, agenda, notes : et pour les coachs, les clients, le contenu et le business.", content: featureCards(featured, path) + `<p class="center">${link("/appli/", "Voir toutes les fonctionnalités", path, "btn-ghost")}</p>`, cls: "home-block" })}
-    ${section({ eyebrow: "Pour qui", title: `Une appli, <span class="accent">trois usages</span>`, content: cardGrid([
+    ${section({ eyebrow: "L'appli EP Coaching", title: `Tout ton suivi, <span class="accent">dans ta poche</span>`, intro: "Entraînement, nutrition, bilan, agenda, notes : tout ton suivi au même endroit.", content: featureCards(featured, path) + `<p class="center">${link("/appli/", "Voir toutes les fonctionnalités", path, "btn-ghost")}</p>`, cls: "home-block" })}
+    ${section({ eyebrow: "Pour qui", title: `Seule ou <span class="accent">avec un coach</span>`, content: cardGrid([
       { icon: "heart", kicker: "Gratuit", title: "Te suivre toi-même", text: "Les outils d'un coach pour progresser en autonomie.", href: "/solutions/membres/" },
-      { icon: "users", kicker: "Coachs", title: "Coacher tes clients", text: "Ton métier de coach dans une seule appli.", href: "/solutions/coachs/" },
-      { icon: "briefcase", kicker: "Entreprises", title: "Diriger ton équipe", text: "Un espace par métier, la paie calculée seule.", href: "/solutions/equipes/" },
-    ], path, { cols: "3" }), cls: "home-block" })}
+      { icon: "users", kicker: "Avec Emmanuel", title: "Coaching 6 mois", text: "Programme, diète, check-in chaque semaine.", href: "/physique/" },
+    ], path, { cols: "2" }), cls: "home-block" })}
     ${section({ eyebrow: "Ressources gratuites", title: `${GUIDES.length} guides pour <span class="accent">progresser</span>`, content: cardGrid(GUIDE_CATS.map((c) => ({ icon: c.icon, kicker: `${guidesOf(c).length} guides`, title: c.name, href: `/ressources/${c.slug}/`, more: "Voir les guides" })), path), cls: "home-block" })}
     ${section({ eyebrow: "Actus", title: "Dernières nouveautés", content: `<div class="grid grid--3">${NEWS_SORTED.slice(0, 3).map((n) => newsCard(n, path)).join("")}</div><p class="center">${link("/actus/", "Toutes les actus", path, "btn-ghost")}</p>`, cls: "home-block" })}
     ${section({ eyebrow: "FAQ", title: "Questions fréquentes", content: faqList(faq) + `<p class="center">${link("/faq/", "Toutes les questions", path, "btn-ghost")}</p>`, narrow: true, cls: "home-block" })}
@@ -740,7 +743,7 @@ patchLegacy("physique/index.html", "/physique/");
 
 // ── sitemap.xml ──────────────────────────────────────────────────────────
 {
-  const all = ["/", "/physique/", ...written.filter((p) => p !== "/")];
+  const all = ["/", "/physique/", ...written.filter((p) => p !== "/" && !NOINDEX.has(p))];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Généré par tools/build.mjs. Pour un domaine personnalisé : changer BASE dans tools/config.mjs puis relancer. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -756,27 +759,25 @@ ${[...new Set(all)].map((p) => `  <url><loc>${canonical(p)}</loc><lastmod>${BUIL
   const featureLines = FEATURES.map((f) => `- [${f.name}](${canonical(`/appli/${f.slug}/`)}) : ${f.metaDesc}`).join("\n");
   const txt = `# EP Coaching
 
-> EP Coaching est l'entreprise de coaching sportif d'${FOUNDER}, coach de ${FOUNDER_FACTS.age} ans né à ${FOUNDER_FACTS.naissance} en Colombie et basé à Annecy (Haute-Savoie, France), bientôt à Paris : un coaching en ligne de 6 mois pour les débutantes qui veulent perdre du gras, et l'appli EP Coaching. L'appli sert aux personnes qui veulent progresser (programme, nutrition, bilan du jour, progrès) et aux coachs sportifs qui veulent suivre leurs clients et faire grandir leur activité (fiches clients, programmes, diètes, road maps, check-ins, messagerie, agenda, mailing, studio de contenu, stats réseaux, équipe).
+> EP Coaching est l'entreprise de coaching sportif d'${FOUNDER}, coach né à ${FOUNDER_FACTS.naissance} en Colombie et basé à Annecy (Haute-Savoie, France), bientôt à Paris : un coaching en ligne de 6 mois pour les débutantes qui veulent perdre du gras, et l'appli EP Coaching. L'appli sert aux personnes qui veulent progresser (programme, nutrition, bilan du jour, progrès) et aux coachs sportifs qui veulent suivre leurs clients et faire grandir leur activité (fiches clients, programmes, diètes, road maps, check-ins, messagerie, agenda, mailing, studio de contenu, stats réseaux, équipe).
 
 ## Qui est ${FOUNDER}
-- Coach sportif en musculation et nutrition, ${FOUNDER_FACTS.age} ans. Nom à l'état civil : Emmanuel Peccoux.
+- Coach sportif en musculation et nutrition. Nom à l'état civil : Emmanuel Peccoux.
 - Né à ${FOUNDER_FACTS.naissance} (${FOUNDER_FACTS.region}, ${FOUNDER_FACTS.pays}). Vit à ${FOUNDER_FACTS.ville} (Haute-Savoie, France), s'installe bientôt à ${FOUNDER_FACTS.prochaineVille}.
 - Fondateur d'EP Coaching (coaching en ligne de 6 mois) et de l'appli EP Coaching.
 - Aide les débutantes à perdre du gras et à atteindre leurs objectifs en 6 mois.
 - Page de référence : ${canonical("/a-propos/")}
 
 ## Faits clés
-- Le coaching EP (6 mois) : programme, diète et roadmap personnalisés, check-in chaque semaine (photos, corrections d'exercices en vidéo), suivi à toute heure, 7 formats de live, 5 formations, l'appli complète.
+- Le coaching EP (6 mois) : programme, diète et roadmap personnalisés, check-in chaque semaine (photos, corrections d'exercices en vidéo), questions au coach dans l'appli, formations à venir, l'appli complète.
 - Audit stratégique : 30 minutes, gratuit, en tête-à-tête avec Emmanuel : ${LINKS.audit}
 - Appli : ${APP}, accessible depuis le téléphone ou l'ordinateur. Inscription gratuite pour suivre son propre entraînement et sa nutrition.
-- Coachs : espace coach sur ${LINKS.signupCoach}
 - Guides gratuits : ${GUIDES.length} guides sur ${LINKS.guides}
 - Langue : français.
 
 ## Pages principales
 - [Accueil](${canonical("/")})
 - [L'appli](${canonical("/appli/")})
-- [Pour les coachs](${canonical("/solutions/coachs/")})
 - [Coaching physique 1-to-1](${canonical("/physique/")})
 - [FAQ](${canonical("/faq/")})
 - [Emmanuel Santamaria Sanchéz, fondateur](${canonical("/a-propos/")})

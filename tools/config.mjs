@@ -41,7 +41,6 @@ export const FOUNDER = "Emmanuel Santamaria Sanchéz";
 // Faits publics sur Emmanuel (SEO et moteurs de réponse IA). Une seule source :
 // la page À propos, le JSON-LD Person et llms.txt lisent ces valeurs.
 export const FOUNDER_FACTS = {
-  age: 17,
   naissance: "Girardota",
   region: "Antioquia",
   pays: "Colombie",
@@ -56,7 +55,6 @@ export const FOUNDER_FACTS = {
 // page (le site vit sous un sous-chemin GitHub Pages).
 export const NAV = [
   { label: "L'appli", href: "/appli/" },
-  { label: "Coachs", href: "/solutions/coachs/" },
   { label: "Coaching", href: "/physique/" },
   { label: "Emmanuel", href: "/a-propos/" },
   { label: "Ressources", href: "/ressources/" },
@@ -79,22 +77,9 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: "Pour les coachs",
-    links: [
-      ["La plateforme coach", "/solutions/coachs/"],
-      ["Gestion des clients", "/appli/clients/"],
-      ["Studio créatif", "/appli/studio/"],
-      ["Stats réseaux", "/appli/stats-reseaux/"],
-      ["Formations", "/appli/formations/"],
-      ["Équipe et paie", "/appli/equipe/"],
-    ],
-  },
-  {
     title: "Solutions",
     links: [
       ["Pour te suivre toi-même", "/solutions/membres/"],
-      ["Pour les coachs", "/solutions/coachs/"],
-      ["Pour les équipes", "/solutions/equipes/"],
       ["Coaching physique 1-to-1", "/physique/"],
     ],
   },
@@ -120,7 +105,6 @@ export const FOOTER_COLUMNS = [
     title: "EP Coaching",
     links: [
       ["À propos", "/a-propos/"],
-      ["Carrières", "LINK:careers"],
       ["Sécurité et données", "/securite/"],
       ["Contact", "/contact/"],
     ],
@@ -133,7 +117,6 @@ export const FOOTER_BAR = [
   ["Aide", "/aide/"],
   ["FAQ", "/faq/"],
   ["Actus", "/actus/"],
-  ["Carrières", "LINK:careers"],
   ["Confidentialité", "LINK:privacy"],
   ["Conditions", "LINK:cgu"],
   ["CGV", "LINK:cgv"],

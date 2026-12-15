@@ -52,10 +52,10 @@ export function buildHome({ path, guides, features, news, faqAll, svgs, newsCard
       <h1><span class="w" style="--k:0"><span>Perds</span></span> <span class="w" style="--k:1"><span>du</span></span> <span class="w" style="--k:2"><span>gras</span></span> <span class="w" style="--k:3"><span>et</span></span> <span class="w" style="--k:4"><span>atteins</span></span> <span class="w" style="--k:5"><span>tes</span></span> <span class="w" style="--k:6"><span>objectifs</span></span> <span class="accent"><span class="w" style="--k:7"><span>en</span></span> <span class="w" style="--k:8"><span>6</span></span> <span class="w" style="--k:9"><span>mois.</span></span></span></h1>
       <p class="page-lead">Même si tu pars de zéro. Programme, diète et check-in chaque semaine.</p>
       <div class="cta-row">
-        <a href="${LINKS.audit}" class="btn-cta-primary btn-cta-primary--lg">Réserver mon audit offert</a>
+        <a href="${LINKS.audit}" class="btn-cta-primary btn-cta-primary--lg">Réserver mon Audit Stratégique</a>
         <a href="${LINKS.signupMember}" class="btn-ghost">Essayer l'appli 60 jours</a>
       </div>
-      <p class="hx-proof"><span>${icon("target")} Audit 30 min offert</span><span>${icon("heart")} Pour les débutantes</span></p>
+      <p class="hx-proof"><span>${icon("target")} Audit Stratégique 30 min, sans frais</span><span>${icon("heart")} Pour les débutantes</span></p>
     </div>
     <div class="phones" aria-label="Aperçu de l'appli EP Coaching">
       ${phone("nutrition", "Écran Nutrition de l'appli EP Coaching", path, "p-left", "", true)}
@@ -89,7 +89,7 @@ export function buildHome({ path, guides, features, news, faqAll, svgs, newsCard
       ${player}
     </div>
     <div class="vx-choice" data-reveal>
-      <a class="vx-card vx-card--hot" href="${LINKS.audit}"><span class="vx-kicker">Avec Emmanuel</span><strong>Coaching 6 mois</strong><span>Programme, diète, check-in</span><em>Réserver mon audit offert ${icon("arrow", "icon icon--xs")}</em></a>
+      <a class="vx-card vx-card--hot" href="${LINKS.audit}"><span class="vx-kicker">Avec Emmanuel</span><strong>Coaching 6 mois</strong><span>Programme, diète, check-in</span><em>Réserver mon Audit Stratégique ${icon("arrow", "icon icon--xs")}</em></a>
       <a class="vx-card" href="${LINKS.signupMember}"><span class="vx-kicker">En autonomie</span><strong>L'appli seule</strong><span>Gratuite 60 jours</span><em>Créer mon compte ${icon("arrow", "icon icon--xs")}</em></a>
     </div>
   </section>`;
@@ -150,22 +150,21 @@ export function buildHome({ path, guides, features, news, faqAll, svgs, newsCard
       "Programme, diète, roadmap",
       "Check-in chaque semaine",
       "Exercices corrigés en vidéo",
-      "Suivi à toute heure",
-      "Lives et formations",
+      "Tes questions dans l'appli",
+      "Les formations dès leur sortie",
       "Toute l'appli",
     ].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="offer-cta"><p>On commence par un audit de 30 minutes, offert.</p><div class="cta-row"><a class="btn-cta-primary btn-cta-primary--lg" href="${LINKS.audit}">Réserver mon audit offert</a></div></div></div>`,
+      <div class="offer-cta"><p>On commence par un Audit Stratégique de 30 minutes, sans frais.</p><div class="cta-row"><a class="btn-cta-primary btn-cta-primary--lg" href="${LINKS.audit}">Réserver mon Audit Stratégique</a></div></div></div>`,
   });
 
-  const coachLine = `<section class="section section--slim"><p class="coach-line" data-reveal>Tu es coach ? L'appli suit aussi tes clients. ${link("/solutions/coachs/", `Découvrir l'espace coach ${icon("arrow", "icon icon--xs")}`, path, "text-link")}</p></section>`;
 
   const founder = `<section class="section"><div class="founder">
-    <figure class="founder-photo" data-reveal><img src="${r("/assets/images/portrait_physique.jpg")}" alt="Emmanuel, coach sportif à Annecy et fondateur d'EP Coaching" loading="lazy" /><figcaption><strong>Emmanuel Santamaria Sanchéz</strong>${FOUNDER_FACTS.age} ans, né à ${FOUNDER_FACTS.naissance} (Colombie), coach à Annecy</figcaption></figure>
+    <figure class="founder-photo" data-reveal><img src="${r("/assets/images/portrait_physique.jpg")}" alt="Emmanuel, coach sportif à Annecy et fondateur d'EP Coaching" loading="lazy" /><figcaption><strong>Emmanuel Santamaria Sanchéz</strong>Né à ${FOUNDER_FACTS.naissance} (Colombie), coach à Annecy</figcaption></figure>
     <div data-reveal style="--i:1">
       <h2>Qui est <span class="accent">derrière</span></h2>
-      <p>Moi, c'est Emmanuel. ${FOUNDER_FACTS.age} ans, né en Colombie, coach à Annecy.</p>
+      <p>Moi, c'est Emmanuel. Né en Colombie, coach à Annecy.</p>
       <div class="badges"><span class="chip">Annecy · bientôt Paris</span></div>
-      <div class="cta-row" style="margin-top: var(--space-md)"><a class="btn-ghost" href="${LINKS.audit}">Réserver mon audit offert</a>${link("/a-propos/", `Mon histoire ${icon("arrow", "icon icon--xs")}`, path, "text-link")}</div>
+      <div class="cta-row" style="margin-top: var(--space-md)"><a class="btn-ghost" href="${LINKS.audit}">Réserver mon Audit Stratégique</a>${link("/a-propos/", `Mon histoire ${icon("arrow", "icon icon--xs")}`, path, "text-link")}</div>
       ${socialCards()}
     </div>
   </div></section>`;
@@ -176,8 +175,8 @@ export function buildHome({ path, guides, features, news, faqAll, svgs, newsCard
   const finalCta = `<section class="cta-band"><div class="cta-band-inner">
     <span class="diamond diamond--lg" aria-hidden="true"></span>
     <h2>Cette fois, <span class="accent">on le fait bien</span></h2>
-    <p>Audit de 30 minutes avec Emmanuel, offert.</p>
-    <div class="cta-row cta-row--center"><a class="btn-cta-primary btn-cta-primary--lg" href="${LINKS.audit}">Réserver mon audit offert</a><a class="btn-ghost" href="${LINKS.signupMember}">Essayer l'appli</a></div>
+    <p>Audit Stratégique de 30 minutes avec Emmanuel, sans frais.</p>
+    <div class="cta-row cta-row--center"><a class="btn-cta-primary btn-cta-primary--lg" href="${LINKS.audit}">Réserver mon Audit Stratégique</a><a class="btn-ghost" href="${LINKS.signupMember}">Essayer l'appli</a></div>
   </div></section>`;
 
   const body = [
@@ -189,7 +188,6 @@ export function buildHome({ path, guides, features, news, faqAll, svgs, newsCard
     offre,
     tour,
     founder,
-    coachLine,
     section({ title: "Questions fréquentes", content: faqList(faq) + `<p class="center">${link("/faq/", "Toutes les questions", path, "btn-ghost")}</p>`, narrow: true }),
     finalCta,
     `<div class="sticky-cta" aria-hidden="false"><span>Audit 30 min, offert</span><a class="btn-cta-primary" href="${LINKS.audit}">Réserver</a></div>`,
