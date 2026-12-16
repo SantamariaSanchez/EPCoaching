@@ -326,6 +326,8 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 .quiz-form input[type="email"] { flex: 1 1 240px; padding: 1rem 1.1rem; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--rouge-principal) 35%, transparent); background: color-mix(in srgb, var(--noir-profond) 80%, transparent); color: var(--blanc-casse); font: inherit; }
 .quiz-form input[type="email"]:focus { outline: 2px solid var(--rouge-principal); outline-offset: 2px; }
 .quiz-form button { flex: 0 0 auto; }
+.quiz-consent { flex-basis: 100%; display: flex; align-items: flex-start; gap: 0.6rem; min-height: 44px; padding-top: 0.25rem; font-size: 0.85rem; line-height: 1.4; color: color-mix(in srgb, var(--blanc-casse) 75%, transparent); cursor: pointer; }
+.quiz-consent input { width: 18px; height: 18px; margin-top: 0.1rem; flex-shrink: 0; accent-color: var(--rouge-principal); }
 .quiz-fine { font-size: 0.8rem; color: color-mix(in srgb, var(--blanc-casse) 58%, transparent); }
 .quiz-feedback { font-size: 0.9rem; }
 

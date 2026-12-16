@@ -206,6 +206,8 @@
       var btn = form.querySelector("button");
       var email = form.querySelector('input[type="email"]').value.trim();
       var trap = form.querySelector('input[name="website"]').value;
+      var consent = form.querySelector('input[name="newsletter"]');
+      var newsletter = !!(consent && consent.checked);
       if (!slug || !email) return;
       btn.disabled = true;
       btn.textContent = "...";
@@ -216,7 +218,7 @@
       fetch(quiz.getAttribute("data-endpoint"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: slug, email: email, website: trap, referrer: referrer }),
+        body: JSON.stringify({ slug: slug, email: email, website: trap, referrer: referrer, newsletter: newsletter }),
       })
         .then(function (r) { return r.json(); })
         .then(function (data) {

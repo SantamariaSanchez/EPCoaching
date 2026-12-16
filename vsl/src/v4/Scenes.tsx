@@ -119,7 +119,7 @@ export const SCENES_V4: Record<number, React.FC<SceneProps>> = {
     rien(r("Depuis")),
   ]),
   2: scene((r) => [
-    { at: r("Emmanuel"), v: (t0) => <PhotoCine t0={t0} src="img/hero_current.jpg" pos="50% 12%" tag="Emmanuel" badges={[{ texte: "17 ans", at: r("dix-sept ans") }]} /> },
+    { at: r("Emmanuel"), v: (t0) => <PhotoCine t0={t0} src="img/hero_current.jpg" pos="50% 12%" tag="Emmanuel" badges={[]} /> },
     { at: r("Colombie"), v: (t0) => <Trajet t0={t0} departAt={r("Colombie")} arriveeAt={r("Annecy")} /> },
     { at: r("Il est coach"), v: (t0) => <PhotoCine t0={t0} src="img/gym_pose.jpg" tag="Coach" cote="g" /> },
     { at: r("il accompagne"), v: (t0) => <Cartes t0={t0} items={[{ texte: "Débutantes", at: r("débutantes") }, { texte: "Perdre du gras", at: r("perdre du gras") }, { texte: "Aimer leur corps", at: r("aimer") }]} /> },
@@ -192,9 +192,7 @@ export const SCENES_V4: Record<number, React.FC<SceneProps>> = {
             { titre: "Roadmap", at: r("roadmap") },
             { titre: "Check-in hebdo", at: r("un check-in") },
             { titre: "Corrections vidéo", at: r("on corrige") },
-            { titre: "Suivi H24", at: r("n'importe quelle heure") },
-            { titre: "7 formats de live", at: r("sept formats") },
-            { titre: "5 formations", at: r("cinq formations") },
+            { titre: "Messages au coach", at: r("tu écris") },
             { titre: "L'appli complète", at: r("toute l'appli") },
             { titre: "Jamais seule", at: r("jamais seule") },
           ]}
@@ -221,7 +219,7 @@ export const SCENES_V4: Record<number, React.FC<SceneProps>> = {
     },
   ]),
   14: scene((r) => [
-    { at: r("audit stratégique"), v: (t0) => <Bouton t0={t0} titre="Audit stratégique offert" details={["30 min", "avec Emmanuel", "offert"]} clicAt={r("Il est offert")} /> },
+    { at: r("Audit Stratégique"), v: (t0) => <Bouton t0={t0} titre="Audit Stratégique" details={["30 min", "avec Emmanuel", "sans frais"]} clicAt={r("Il est sans frais")} /> },
     { at: r("On regarde"), v: (t0) => <Cartes t0={t0} items={[{ texte: "Ta situation", at: r("ta situation") }, { texte: "Ton objectif", at: r("ton objectif") }, { texte: "Ton emploi du temps", at: r("emploi du temps") }]} /> },
     { at: r("Dans le pire"), v: (t0) => <Duo t0={t0} a={{ titre: "Au pire", texte: "Un plan clair", at: r("Dans le pire") }} b={{ titre: "Au mieux", texte: "6 mois ensemble", at: r("Dans le meilleur") }} /> },
     { at: r("Le lien"), v: (t0) => <Bouton t0={t0} titre="Réserve ton audit" details={["lien sous la vidéo"]} clicAt={r("À tout de suite")} /> },

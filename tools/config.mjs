@@ -24,8 +24,8 @@ export const LINKS = {
   cgv: `${APP}/legal/cgv`,
   privacy: `${APP}/legal/confidentialite`,
   prequalification: "https://ep-coaching-formulaires.vercel.app/prequalification",
-  // Audit stratégique : 30 min, gratuit, 1:1 avec Emmanuel.
-  audit: "https://calendly.com/peccoux-manu/audit-strategique",
+  // Audit Stratégique : 30 min, sans frais, 1:1 avec Emmanuel.
+  audit: "https://ep-coaching.vercel.app/s/site/audit",
 };
 
 export const SOCIALS = [
@@ -41,7 +41,6 @@ export const FOUNDER = "Emmanuel Santamaria Sanchéz";
 // Faits publics sur Emmanuel (SEO et moteurs de réponse IA). Une seule source :
 // la page À propos, le JSON-LD Person et llms.txt lisent ces valeurs.
 export const FOUNDER_FACTS = {
-  age: 17,
   naissance: "Girardota",
   region: "Antioquia",
   pays: "Colombie",
@@ -56,7 +55,6 @@ export const FOUNDER_FACTS = {
 // page (le site vit sous un sous-chemin GitHub Pages).
 export const NAV = [
   { label: "L'appli", href: "/appli/" },
-  { label: "Coachs", href: "/solutions/coachs/" },
   { label: "Coaching", href: "/physique/" },
   { label: "Emmanuel", href: "/a-propos/" },
   { label: "Ressources", href: "/ressources/" },
@@ -79,22 +77,9 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: "Pour les coachs",
-    links: [
-      ["La plateforme coach", "/solutions/coachs/"],
-      ["Gestion des clients", "/appli/clients/"],
-      ["Studio créatif", "/appli/studio/"],
-      ["Stats réseaux", "/appli/stats-reseaux/"],
-      ["Formations", "/appli/formations/"],
-      ["Équipe et paie", "/appli/equipe/"],
-    ],
-  },
-  {
     title: "Solutions",
     links: [
       ["Pour te suivre toi-même", "/solutions/membres/"],
-      ["Pour les coachs", "/solutions/coachs/"],
-      ["Pour les équipes", "/solutions/equipes/"],
       ["Coaching physique 1-to-1", "/physique/"],
     ],
   },
@@ -120,7 +105,6 @@ export const FOOTER_COLUMNS = [
     title: "EP Coaching",
     links: [
       ["À propos", "/a-propos/"],
-      ["Carrières", "LINK:careers"],
       ["Sécurité et données", "/securite/"],
       ["Contact", "/contact/"],
     ],
@@ -133,7 +117,6 @@ export const FOOTER_BAR = [
   ["Aide", "/aide/"],
   ["FAQ", "/faq/"],
   ["Actus", "/actus/"],
-  ["Carrières", "LINK:careers"],
   ["Confidentialité", "LINK:privacy"],
   ["Conditions", "LINK:cgu"],
   ["CGV", "LINK:cgv"],
@@ -152,8 +135,8 @@ export const VSL_YOUTUBE_ID = "";
 // Utilisée tant que VSL_YOUTUBE_ID est vide ; un identifiant YouTube reprend la main.
 // `minutes` : durée affichée sur le lecteur et dans l'intro de la section.
 export const VSL_VIDEO = {
-  src: "/assets/video/vsl-ep-coaching-v41.mp4",
+  src: "/assets/video/vsl-ep-coaching-v42.mp4",
   vtt: "/assets/video/vsl-ep-coaching.vtt",
-  poster: "/assets/video/vsl-poster-v41.jpg",
+  poster: "/assets/video/vsl-poster-v42.jpg",
   minutes: 4,
 };

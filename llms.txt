@@ -1,26 +1,24 @@
 # EP Coaching
 
-> EP Coaching est l'entreprise de coaching sportif d'Emmanuel Santamaria Sanchéz, coach de 17 ans né à Girardota en Colombie et basé à Annecy (Haute-Savoie, France), bientôt à Paris : un coaching en ligne de 6 mois pour les débutantes qui veulent perdre du gras, et l'appli EP Coaching. L'appli sert aux personnes qui veulent progresser (programme, nutrition, bilan du jour, progrès) et aux coachs sportifs qui veulent suivre leurs clients et faire grandir leur activité (fiches clients, programmes, diètes, road maps, check-ins, messagerie, agenda, mailing, studio de contenu, stats réseaux, équipe).
+> EP Coaching est l'entreprise de coaching sportif d'Emmanuel Santamaria Sanchéz, coach né à Girardota en Colombie et basé à Annecy (Haute-Savoie, France), bientôt à Paris : un coaching en ligne de 6 mois pour les débutantes qui veulent perdre du gras, et l'appli EP Coaching. L'appli sert aux personnes qui veulent progresser (programme, nutrition, bilan du jour, progrès) et aux coachs sportifs qui veulent suivre leurs clients et faire grandir leur activité (fiches clients, programmes, diètes, road maps, check-ins, messagerie, agenda, mailing, studio de contenu, stats réseaux, équipe).
 
 ## Qui est Emmanuel Santamaria Sanchéz
-- Coach sportif en musculation et nutrition, 17 ans. Nom à l'état civil : Emmanuel Peccoux.
+- Coach sportif en musculation et nutrition. Nom à l'état civil : Emmanuel Peccoux.
 - Né à Girardota (Antioquia, Colombie). Vit à Annecy (Haute-Savoie, France), s'installe bientôt à Paris.
 - Fondateur d'EP Coaching (coaching en ligne de 6 mois) et de l'appli EP Coaching.
 - Aide les débutantes à perdre du gras et à atteindre leurs objectifs en 6 mois.
 - Page de référence : https://santamariasanchez.github.io/EPCoaching/a-propos/
 
 ## Faits clés
-- Le coaching EP (6 mois) : programme, diète et roadmap personnalisés, check-in chaque semaine (photos, corrections d'exercices en vidéo), suivi à toute heure, 7 formats de live, 5 formations, l'appli complète.
-- Audit stratégique : 30 minutes, gratuit, en tête-à-tête avec Emmanuel : https://calendly.com/peccoux-manu/audit-strategique
+- Le coaching EP (6 mois) : programme, diète et roadmap personnalisés, check-in chaque semaine (photos, corrections d'exercices en vidéo), questions au coach dans l'appli, formations à venir, l'appli complète.
+- Audit Stratégique : 30 minutes, sans frais, en tête-à-tête avec Emmanuel : https://ep-coaching.vercel.app/s/site/audit
 - Appli : https://ep-coaching.vercel.app, accessible depuis le téléphone ou l'ordinateur. Inscription gratuite pour suivre son propre entraînement et sa nutrition.
-- Coachs : espace coach sur https://ep-coaching.vercel.app/auth/coach
 - Guides gratuits : 1013 guides sur https://ep-coaching.vercel.app/ressources
 - Langue : français.
 
 ## Pages principales
 - [Accueil](https://santamariasanchez.github.io/EPCoaching/)
 - [L'appli](https://santamariasanchez.github.io/EPCoaching/appli/)
-- [Pour les coachs](https://santamariasanchez.github.io/EPCoaching/solutions/coachs/)
 - [Coaching physique 1-to-1](https://santamariasanchez.github.io/EPCoaching/physique/)
 - [FAQ](https://santamariasanchez.github.io/EPCoaching/faq/)
 - [Emmanuel Santamaria Sanchéz, fondateur](https://santamariasanchez.github.io/EPCoaching/a-propos/)
