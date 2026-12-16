@@ -770,7 +770,7 @@ ${[...new Set(all)].map((p) => `  <url><loc>${canonical(p)}</loc><lastmod>${BUIL
 
 ## Faits clés
 - Le coaching EP (6 mois) : programme, diète et roadmap personnalisés, check-in chaque semaine (photos, corrections d'exercices en vidéo), questions au coach dans l'appli, formations à venir, l'appli complète.
-- Audit stratégique : 30 minutes, gratuit, en tête-à-tête avec Emmanuel : ${LINKS.audit}
+- Audit Stratégique : 30 minutes, sans frais, en tête-à-tête avec Emmanuel : ${LINKS.audit}
 - Appli : ${APP}, accessible depuis le téléphone ou l'ordinateur. Inscription gratuite pour suivre son propre entraînement et sa nutrition.
 - Guides gratuits : ${GUIDES.length} guides sur ${LINKS.guides}
 - Langue : français.
