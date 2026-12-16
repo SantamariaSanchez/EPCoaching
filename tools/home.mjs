@@ -33,8 +33,9 @@ export function quizBlock(guides, path, { title = `Quel est ton objectif <span c
           <input type="text" name="website" class="newsletter-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="email" id="quiz-email-${path.length}" required placeholder="ton@email.com" autocomplete="email" />
           <button type="submit" class="btn-cta-primary">Recevoir le guide</button>
+          <label class="quiz-consent"><input type="checkbox" name="newsletter" /> <span>Je veux aussi recevoir le mail de 10h : une chose concrète à appliquer chaque jour. Désinscription en un clic.</span></label>
         </form>
-        <p class="quiz-fine">Tu reçois aussi le mail de 10h : une chose concrète à appliquer chaque jour. Désinscription en un clic.</p>
+        <p class="quiz-fine">Sans la case cochée, tu reçois seulement ton guide.</p>
         <p class="quiz-feedback" role="status" hidden></p>
       </div>
     </div>`;
