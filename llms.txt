@@ -11,7 +11,7 @@
 
 ## Faits clés
 - Le coaching EP (6 mois) : programme, diète et roadmap personnalisés, check-in chaque semaine (photos, corrections d'exercices en vidéo), questions au coach dans l'appli, formations à venir, l'appli complète.
-- Audit stratégique : 30 minutes, gratuit, en tête-à-tête avec Emmanuel : https://calendly.com/peccoux-manu/audit-strategique
+- Audit stratégique : 30 minutes, gratuit, en tête-à-tête avec Emmanuel : https://ep-coaching.vercel.app/s/site/audit
 - Appli : https://ep-coaching.vercel.app, accessible depuis le téléphone ou l'ordinateur. Inscription gratuite pour suivre son propre entraînement et sa nutrition.
 - Guides gratuits : 1013 guides sur https://ep-coaching.vercel.app/ressources
 - Langue : français.

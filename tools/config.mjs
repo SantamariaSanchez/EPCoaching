@@ -25,7 +25,7 @@ export const LINKS = {
   privacy: `${APP}/legal/confidentialite`,
   prequalification: "https://ep-coaching-formulaires.vercel.app/prequalification",
   // Audit Stratégique : 30 min, sans frais, 1:1 avec Emmanuel.
-  audit: "https://calendly.com/peccoux-manu/audit-strategique",
+  audit: "https://ep-coaching.vercel.app/s/site/audit",
 };
 
 export const SOCIALS = [
