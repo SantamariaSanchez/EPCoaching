@@ -1,6 +1,9 @@
 // Petits outils partagés par le générateur : échappement, liens, icônes.
 export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** Bouton d'inscription et ce qu'il donne, écrit dessous : le même partout. */
+export const NOTE = "60 jours gratuits, sans carte bancaire";
+
 /** "/faq/" vu depuis "/a-propos/" devient "../faq/". */
 export function resolve(href, from) {
   const up = "../".repeat(from.split("/").filter(Boolean).length);

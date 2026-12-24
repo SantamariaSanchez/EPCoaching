@@ -29,7 +29,7 @@ const ORG = {
   name: "EP Coaching", alternateName: ["EPCoaching", "EP Coaching Annecy", "EP Coaching Emmanuel"], url: BASE,
   logo: BASE + "assets/img/logo.webp", image: BASE + "assets/img/og.jpg",
   slogan: "Construis un corps qui te ressemble.",
-  description: `Coaching en ligne de 6 mois en musculation et nutrition pour les femmes qui débutent, avec ${NAME}.`,
+  description: `Appli et coaching en ligne en musculation et nutrition pour les femmes qui débutent, avec ${NAME}.`,
   address: ANNECY, telephone: "+33672469085", email: MAIL, areaServed: { "@type": "Country", name: "France" },
   founder: { "@id": PERSON["@id"] }, sameAs: [...SOCIALS.map((s) => s[2]), APP],
 };
@@ -44,11 +44,11 @@ function header(path) {
   return `<header class="top" data-top>
     <a class="top-logo" href="${r("/")}" aria-label="EP Coaching, accueil"><img src="${r("/assets/img/logo.webp")}" alt="" width="58" height="32" /></a>
     <nav class="top-nav" id="menu" aria-label="Navigation">
-      <a href="${home}#methode">Méthode</a><a href="${home}#etapes">Étapes</a><a href="${home}#emmanuel">Emmanuel</a><a href="${home}#questions">Questions</a>
+      <a href="${home}#appli">L'appli</a><a href="${home}#coaching">Le coaching</a><a href="${home}#emmanuel">Emmanuel</a><a href="${home}#questions">Questions</a>
       <a class="top-login" href="${LINKS.login}">Se connecter</a>
     </nav>
     <a class="top-icon" href="${LINKS.whatsapp}" target="_blank" rel="noopener" aria-label="M'écrire sur WhatsApp">${icon("whatsapp")}</a>
-    <a class="btn btn-s" href="${LINKS.audit}">Réserver</a>
+    <a class="btn btn-s" href="${LINKS.app}">S'inscrire</a>
     <button class="top-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
   </header>`;
 }
@@ -145,8 +145,8 @@ const contactList = `<ul class="ways">
 const homeFaq = FAQ.filter((f) => f.home);
 emit({
   path: "/", cls: "home",
-  title: "EP Coaching : coaching en ligne pour les femmes qui débutent la muscu",
-  description: "Construis un corps qui te ressemble. 6 mois de coaching en ligne avec Emmanuel : tes séances, tes repas et quelqu'un qui te répond. Audit de 30 minutes, sans frais.",
+  title: "EP Coaching : l'appli et le coaching pour les femmes qui débutent la muscu",
+  description: "Réponds à quelques questions et repars avec ta première séance de muscu : ton programme, tes repas, tes progrès. 60 jours gratuits, sans carte bancaire. Coaching avec Emmanuel si tu veux quelqu'un avec toi.",
   body: homeBody({ faq: faqHtml(homeFaq), contact: contactList }),
   ld: [faqLd(homeFaq), { "@context": "https://schema.org", "@type": "WebSite", name: "EP Coaching", url: BASE, inLanguage: "fr-FR" }],
 });
@@ -188,7 +188,7 @@ emit({
   <h2>Quand tu cliques sur « Réserver »</h2><p>Tu arrives sur l'application EP Coaching, qui compte le clic puis t'ouvre l'agenda de réservation.</p>
   <h2>Dans l'application</h2><p>Elle utilise uniquement les cookies nécessaires à ta connexion et au fonctionnement de ton compte. Le détail est dans sa <a href="${LINKS.privacy}">politique de confidentialité</a>.</p>`),
 });
-writeFileSync(join(ROOT, "404.html"), page({ path: "/", noindex: true, title: "Page introuvable, EP Coaching", description: "Cette page n'existe plus.", body: doc("Cette page n'existe plus", "", `<p><a class="btn" href="${BASE}">Revenir à l'accueil</a></p>`) }).replace(/href="#(methode|etapes|emmanuel|questions)"/g, `href="${BASE}#$1"`).replace(/(href|src)="(\.\/|assets\/|a-propos\/|faq\/|contact\/|securite\/|legal\/|favicon|apple-)/g, (m, a, b) => `${a}="/EPCoaching/${b === "./" ? "" : b}`));
+writeFileSync(join(ROOT, "404.html"), page({ path: "/", noindex: true, title: "Page introuvable, EP Coaching", description: "Cette page n'existe plus.", body: doc("Cette page n'existe plus", "", `<p><a class="btn" href="${BASE}">Revenir à l'accueil</a></p>`) }).replace(/href="#(appli|coaching|emmanuel|questions)"/g, `href="${BASE}#$1"`).replace(/(href|src)="(\.\/|assets\/|a-propos\/|faq\/|contact\/|securite\/|legal\/|favicon|apple-)/g, (m, a, b) => `${a}="/EPCoaching/${b === "./" ? "" : b}`));
 
 // ── Anciennes adresses ───────────────────────────────────────────────────
 const redirects = JSON.parse(readFileSync(join(ROOT, "tools/redirects.json"), "utf8"));
@@ -208,7 +208,11 @@ writeFileSync(join(ROOT, "llms.txt"), `# EP Coaching
 - Prépare la WNBF en Classic Physique pour 2028. C'est un objectif, pas un titre obtenu.
 - Page de référence : ${BASE}a-propos/
 
-## Le coaching
+## L'appli
+- Programme de musculation et repas faits à partir de quelques questions, agenda, liste de courses, suivi des charges et des photos.
+- 60 jours gratuits, sans carte bancaire. Inscription : ${LINKS.app}
+
+## Le coaching, 6 mois avec Emmanuel
 - Programme, alimentation et étapes faits pour la personne, point chaque semaine, exercices corrigés en vidéo, questions au coach dans l'appli.
 - Audit stratégique : 30 minutes en visio avec Emmanuel, sans frais : ${LINKS.audit}
 - Le prix se donne pendant l'audit. Aucun résultat n'est garanti.

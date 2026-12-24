@@ -7,7 +7,7 @@ export const BUILD_DATE = process.env.SITE_DATE || new Date().toISOString().slic
 export const NAME = "Emmanuel Santamaria Sanchéz";
 export const LINKS = {
   audit: `${APP}/s/site/audit`, // 30 min, sans frais, compté puis renvoyé vers la réservation
-  app: `${APP}/auth/client`,
+  app: `${APP}/s/site/auth/client`, // inscription, clic compté comme venu du site
   login: `${APP}/auth/client?mode=login`,
   support: `${APP}/support`,
   cgu: `${APP}/legal/cgu`,
