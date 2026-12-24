@@ -188,7 +188,7 @@ emit({
   <h2>Quand tu cliques sur « Réserver »</h2><p>Tu arrives sur l'application EP Coaching, qui compte le clic puis t'ouvre l'agenda de réservation.</p>
   <h2>Dans l'application</h2><p>Elle utilise uniquement les cookies nécessaires à ta connexion et au fonctionnement de ton compte. Le détail est dans sa <a href="${LINKS.privacy}">politique de confidentialité</a>.</p>`),
 });
-writeFileSync(join(ROOT, "404.html"), page({ path: "/", noindex: true, title: "Page introuvable, EP Coaching", description: "Cette page n'existe plus.", body: doc("Cette page n'existe plus", "", `<p><a class="btn" href="${BASE}">Revenir à l'accueil</a></p>`) }).replace(/(href|src)="(\.\/|assets\/|a-propos\/|faq\/|contact\/|securite\/|legal\/|favicon|apple-)/g, (m, a, b) => `${a}="/EPCoaching/${b === "./" ? "" : b}`));
+writeFileSync(join(ROOT, "404.html"), page({ path: "/", noindex: true, title: "Page introuvable, EP Coaching", description: "Cette page n'existe plus.", body: doc("Cette page n'existe plus", "", `<p><a class="btn" href="${BASE}">Revenir à l'accueil</a></p>`) }).replace(/href="#(methode|etapes|emmanuel|questions)"/g, `href="${BASE}#$1"`).replace(/(href|src)="(\.\/|assets\/|a-propos\/|faq\/|contact\/|securite\/|legal\/|favicon|apple-)/g, (m, a, b) => `${a}="/EPCoaching/${b === "./" ? "" : b}`));
 
 // ── Anciennes adresses ───────────────────────────────────────────────────
 const redirects = JSON.parse(readFileSync(join(ROOT, "tools/redirects.json"), "utf8"));
