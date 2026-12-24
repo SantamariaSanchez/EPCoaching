@@ -1,57 +1,35 @@
 # EP Coaching
 
-> EP Coaching est l'entreprise de coaching sportif d'Emmanuel Santamaria Sanchéz, coach né à Girardota en Colombie et basé à Annecy (Haute-Savoie, France), bientôt à Paris : un coaching en ligne de 6 mois pour les débutantes qui veulent perdre du gras, et l'appli EP Coaching. L'appli sert aux personnes qui veulent progresser (programme, nutrition, bilan du jour, progrès) et aux coachs sportifs qui veulent suivre leurs clients et faire grandir leur activité (fiches clients, programmes, diètes, road maps, check-ins, messagerie, agenda, mailing, studio de contenu, stats réseaux, équipe).
+> Coaching en ligne de 6 mois en musculation et nutrition pour les femmes de 18 ans et plus qui débutent, avec Emmanuel Santamaria Sanchéz, coach installé à Annecy.
 
 ## Qui est Emmanuel Santamaria Sanchéz
-- Coach sportif en musculation et nutrition. Nom à l'état civil : Emmanuel Peccoux.
-- Né à Girardota (Antioquia, Colombie). Vit à Annecy (Haute-Savoie, France), s'installe bientôt à Paris.
-- Fondateur d'EP Coaching (coaching en ligne de 6 mois) et de l'appli EP Coaching.
-- Aide les débutantes à perdre du gras et à atteindre leurs objectifs en 6 mois.
+- Coach en musculation et nutrition, fondateur d'EP Coaching et de l'appli EP Coaching. Nom à l'état civil : Emmanuel Peccoux.
+- Né à Girardota (Antioquia, Colombie), installé à Annecy (Haute-Savoie, France). Parle français et espagnol.
+- Prépare la WNBF en Classic Physique pour 2028. C'est un objectif, pas un titre obtenu.
 - Page de référence : https://santamariasanchez.github.io/EPCoaching/a-propos/
 
-## Faits clés
-- Le coaching EP (6 mois) : programme, diète et roadmap personnalisés, check-in chaque semaine (photos, corrections d'exercices en vidéo), questions au coach dans l'appli, formations à venir, l'appli complète.
-- Audit Stratégique : 30 minutes, sans frais, en tête-à-tête avec Emmanuel : https://ep-coaching.vercel.app/s/site/audit
-- Appli : https://ep-coaching.vercel.app, accessible depuis le téléphone ou l'ordinateur. Inscription gratuite pour suivre son propre entraînement et sa nutrition.
-- Guides gratuits : 1013 guides sur https://ep-coaching.vercel.app/ressources
-- Langue : français.
+## Le coaching
+- Programme, alimentation et étapes faits pour la personne, point chaque semaine, exercices corrigés en vidéo, questions au coach dans l'appli.
+- Audit stratégique : 30 minutes en visio avec Emmanuel, sans frais : https://ep-coaching.vercel.app/s/site/audit
+- Le prix se donne pendant l'audit. Aucun résultat n'est garanti.
+- Contact : WhatsApp ou téléphone +33 6 72 46 90 85, peccoux.manu@gmail.com
 
-## Pages principales
-- [Accueil](https://santamariasanchez.github.io/EPCoaching/)
-- [L'appli](https://santamariasanchez.github.io/EPCoaching/appli/)
-- [Coaching physique 1-to-1](https://santamariasanchez.github.io/EPCoaching/physique/)
-- [FAQ](https://santamariasanchez.github.io/EPCoaching/faq/)
-- [Emmanuel Santamaria Sanchéz, fondateur](https://santamariasanchez.github.io/EPCoaching/a-propos/)
-- [Actus](https://santamariasanchez.github.io/EPCoaching/actus/)
+## Questions
+- J'ai jamais fait de muscu, c'est pour moi ? Oui, c'est fait pour ça. On part de ce que tu sais faire aujourd'hui : quelques machines simples, expliquées une par une, et tu m'envoies une vidéo quand tu veux que je regarde ton mouvement.
+- Je vais devoir peser tout ce que je mange ? Non. Tu peux noter ton repas en une phrase, ou juste cocher ce qui était prévu. Peser aide au début pour apprendre les portions, et tu arrêtes quand tu veux.
+- J'ai peur de devenir trop musclée. Ça n'arrive pas par accident. Prendre beaucoup de muscle demande des années de travail très précis. Et comme on se parle chaque semaine, c'est toi qui dis où tu veux aller.
+- Et si je rate une semaine ? On allège et tu reprends. Moins de séances, un suivi plus simple, puis on remonte. Une semaine ratée, ça fait partie de 6 mois normaux.
+- Il me faut une salle de sport ? C'est l'idéal, parce que les machines guident ton mouvement. Si t'es à la maison pour l'instant, on en parle pendant l'audit et on regarde ce que t'as.
+- Combien ça coûte ? Je t'en parle pendant l'audit, une fois que j'ai compris où t'en es et si je peux vraiment t'aider. Si c'est pas le cas, je te le dis. L'audit est sans frais et tu décides après, tranquillement.
+- Ça se passe où ? En ligne, partout en France. J'habite à Annecy, et ton programme, tes repas, tes messages et ton point de la semaine sont dans l'appli EP Coaching.
+- C'est quoi l'audit stratégique ? Un appel vidéo de 30 minutes avec moi. Tu me racontes ta semaine, ce que t'as déjà essayé et ce que tu veux. Je te dis ce que je ferais à ta place, et si le coaching peut t'aider.
+- C'est quoi le point de la semaine ? Une fois par semaine, tu m'envoies quelques photos, ton ressenti et ce qui a coincé. Je regarde et j'ajuste la suite de ton plan.
+- Je peux utiliser l'appli sans coaching ? Oui, tu peux t'inscrire et suivre tes séances et tes repas toute seule. Le coaching ajoute un plan fait pour toi et quelqu'un qui te répond.
+- Est-ce que ça remplace un médecin ? Non. Pour une douleur qui dure, une maladie ou un rapport difficile à la nourriture, parles-en d'abord à ton médecin. On peut avancer en parallèle si c'est d'accord avec cette personne.
+- Il faut avoir quel âge ? 18 ans ou plus.
 
-## Fonctionnalités de l'appli
-- [Aujourd'hui](https://santamariasanchez.github.io/EPCoaching/appli/aujourdhui/) : L'écran Aujourd'hui d'EP Coaching te montre ce que tu as à faire : bilan, repas, séance, pas. Tu coches au fur et à mesure, rien ne se perd.
-- [Entraînement](https://santamariasanchez.github.io/EPCoaching/appli/entrainement/) : Programme sur mesure, séance guidée, charges notées série par série, records et historique complet. Le logbook d'EP Coaching suit chaque séance.
-- [Nutrition](https://santamariasanchez.github.io/EPCoaching/appli/nutrition/) : Un tracker nutrition construit autour de ton plan : repas prévus, alternatives, recettes, aliments filtrés selon ton régime. Tes calories remontent seules dans ton bilan.
-- [Bilan du jour](https://santamariasanchez.github.io/EPCoaching/appli/bilan/) : Le bilan du jour EP Coaching : poids du matin, nuit, pas, ressenti, énergie, moral, hydratation, courbatures, fréquence cardiaque au repos et VFC. Tu ne suis que ce que tu choisis.
-- [Photos et mensurations](https://santamariasanchez.github.io/EPCoaching/appli/progression/) : Photos de progression avec poses guidées, mensurations, taux de masse grasse et courbes d'évolution. Ton avant et après, rangé et privé.
-- [Road Map](https://santamariasanchez.github.io/EPCoaching/appli/road-map/) : La Road Map EP Coaching découpe ton objectif en phases : prise de muscle, sèche, maintien. Tu sais où tu en es et ce qui vient ensuite.
-- [Ma semaine](https://santamariasanchez.github.io/EPCoaching/appli/semaine/) : Chaque semaine, EP Coaching résume ce que tu as noté : poids, séances, nutrition, sommeil, pas. Une revue claire pour ajuster la semaine suivante.
-- [Coach et messages](https://santamariasanchez.github.io/EPCoaching/appli/messages/) : Messagerie directe avec ton coach, check-in hebdomadaire, tâches et coaching live : l'accompagnement humain d'EP Coaching, au même endroit que ton suivi.
-- [Communauté](https://santamariasanchez.github.io/EPCoaching/appli/communaute/) : Partage tes victoires, pose tes questions, lis le mot du coach et suis le classement. La communauté EP Coaching pour ne pas avancer seul.
-- [Formations](https://santamariasanchez.github.io/EPCoaching/appli/formations/) : Suis des formations vidéo dans l'appli, ou crée et vends la tienne si tu es coach : sections, vidéos YouTube, accès inclus ou payant, accès donné en un clic.
-- [Bibliothèque](https://santamariasanchez.github.io/EPCoaching/appli/bibliotheque/) : Recettes du monde et de terroir, exercices et salles, guides pratiques et une section science expliquée simplement. Tout est dans l'appli.
-- [Agenda](https://santamariasanchez.github.io/EPCoaching/appli/agenda/) : Un agenda où chaque bloc ouvre la bonne page (repas, séance, scripts) et où un retard décale toute la suite de la journée en un geste.
-- [Notes](https://santamariasanchez.github.io/EPCoaching/appli/notes/) : Écris ou dicte une idée, ajoute des #tags, relie tes notes avec [[liens]], colle une capture d'écran. Tes notes EP Coaching se rangent seules et se retrouvent en un geste.
-- [Recherche et réponses rapides](https://santamariasanchez.github.io/EPCoaching/appli/recherche/) : Tape « poids », « calories », « sommeil » ou « leads » dans la loupe : EP Coaching affiche le chiffre tout de suite. La recherche retrouve aussi notes, recettes et clients.
-- [Connecteur Claude et Notion](https://santamariasanchez.github.io/EPCoaching/appli/claude-notion/) : Ajoute EP Coaching comme connecteur dans Claude : importe tes pages Notion dans tes notes, cherche dans tes notes, récupère tes chiffres de la semaine en conversation.
-- [Mon appli](https://santamariasanchez.github.io/EPCoaching/appli/personnalisation/) : Réponds à quelques questions dans Mon appli : EP Coaching n'affiche que les suivis et les outils que tu utilises. Tu peux changer à tout moment.
-- [Sur ton téléphone](https://santamariasanchez.github.io/EPCoaching/appli/appli-mobile/) : Installe EP Coaching sur ton écran d'accueil, active les notifications avec heures de silence, utilise les raccourcis et règle la taille du texte.
-- [Gestion des clients](https://santamariasanchez.github.io/EPCoaching/appli/clients/) : Chaque client avec ses bilans, son programme, sa nutrition et vos échanges. Priorités, boîte de réception unique, modèles de programmes et relances automatiques.
-- [Coaching live](https://santamariasanchez.github.io/EPCoaching/appli/live/) : Planifie tes appels 1-to-1, audits, check-ins hebdo, ateliers, webinaires et sessions de questions directement dans EP Coaching.
-- [Studio créatif](https://santamariasanchez.github.io/EPCoaching/appli/studio/) : Scripts de reels, vidéos YouTube, posts LinkedIn et Threads, prompteur avec caméra, suivi du tournage et de la publication. Le studio de contenu du coach en ligne.
-- [Stats réseaux](https://santamariasanchez.github.io/EPCoaching/appli/stats-reseaux/) : Note tes chiffres chaque semaine, relie chaque publication à son script et vois ce qui marche : format, jour, heure, et les leads captés par publication.
-- [Pilotage business](https://santamariasanchez.github.io/EPCoaching/appli/pilotage/) : Non-négociables du jour, stats hebdo, appels de vente, leads, publicité, revenus et dépenses, masterclass business : tout le pilotage d'un coach en ligne.
-- [Mailing](https://santamariasanchez.github.io/EPCoaching/appli/mailing/) : Envoie ta newsletter, annonce un contenu ou un live, relance un client. Une centaine de modèles d'email, l'envoi à une personne ou à un groupe, et les taux d'ouverture.
-- [Équipe et paie](https://santamariasanchez.github.io/EPCoaching/appli/equipe/) : Invite des coachs, donne un espace métier à ton setter, ton closer ou ton monteur, et laisse l'appli calculer la paie du mois à partir des vraies ventes.
-
-## Réseaux de Emmanuel Santamaria Sanchéz
-- Instagram @santamariasanchezep_ : https://www.instagram.com/santamariasanchezep_/
-- Threads @santamariasanchezep_ : https://www.threads.com/@santamariasanchezep_
-- TikTok @santamariasanchez_ : https://www.tiktok.com/@santamariasanchez_
-- YouTube @santamaria_sanchez : https://www.youtube.com/@santamaria_sanchez
+## Réseaux
+- Instagram : https://www.instagram.com/santamariasanchezep_/
+- TikTok : https://www.tiktok.com/@santamariasanchez_
+- YouTube : https://www.youtube.com/@santamaria_sanchez
+- Threads : https://www.threads.com/@santamariasanchezep_
