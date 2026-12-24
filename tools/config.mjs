@@ -1,142 +1,32 @@
-// Configuration commune du générateur (tools/build.mjs).
-// Le site reste 100% statique (GitHub Pages) : ce générateur tourne en local
-// avec Node, sans aucune dépendance npm, et écrit des fichiers HTML ordinaires
-// qui sont commités. Pour changer de domaine un jour (CNAME), seule BASE est à
-// modifier, puis relancer `node tools/build.mjs`.
-
+// Réglages du site : une seule source pour les liens, le nom et les coordonnées.
+// Changer de domaine un jour (CNAME) : modifier BASE, puis `node tools/build.mjs`.
 export const BASE = "https://santamariasanchez.github.io/EPCoaching/";
 export const APP = "https://ep-coaching.vercel.app";
 export const BUILD_DATE = process.env.SITE_DATE || new Date().toISOString().slice(0, 10);
 
-// Liens d'inscription : toujours nus, sans paramètre (retour direct du
-// fondateur le 2026-09-30, l'appli détecte seule d'où vient le visiteur).
+export const NAME = "Emmanuel Santamaria Sanchéz";
 export const LINKS = {
-  signupMember: `${APP}/auth/client`,
-  signupCoach: `${APP}/auth/coach`,
+  audit: `${APP}/s/site/audit`, // 30 min, sans frais, compté puis renvoyé vers la réservation
+  app: `${APP}/auth/client`,
   login: `${APP}/auth/client?mode=login`,
   support: `${APP}/support`,
-  careers: `${APP}/carrieres`,
-  calculator: `${APP}/outils`,
-  guides: `${APP}/ressources`,
-  successes: `${APP}/reussites`,
-  coachDirectory: `${APP}/coachs`,
   cgu: `${APP}/legal/cgu`,
   cgv: `${APP}/legal/cgv`,
   privacy: `${APP}/legal/confidentialite`,
-  prequalification: "https://ep-coaching-formulaires.vercel.app/prequalification",
-  // Audit Stratégique : 30 min, sans frais, 1:1 avec Emmanuel.
-  audit: "https://ep-coaching.vercel.app/s/site/audit",
+  // Coordonnées publiées à la demande d'Emmanuel (24/12/2026).
+  whatsapp: "https://wa.me/33672469085",
+  tel: "tel:+33672469085",
+  mail: "mailto:peccoux.manu@gmail.com",
 };
+export const PHONE = "06 72 46 90 85";
+export const MAIL = "peccoux.manu@gmail.com";
 
 export const SOCIALS = [
-  { key: "instagram", name: "Instagram", handle: "@santamariasanchezep_", url: "https://www.instagram.com/santamariasanchezep_/" },
-  { key: "threads", name: "Threads", handle: "@santamariasanchezep_", url: "https://www.threads.com/@santamariasanchezep_" },
-  { key: "tiktok", name: "TikTok", handle: "@santamariasanchez_", url: "https://www.tiktok.com/@santamariasanchez_" },
-  { key: "youtube", name: "YouTube", handle: "@santamaria_sanchez", url: "https://www.youtube.com/@santamaria_sanchez" },
+  ["instagram", "Instagram", "https://www.instagram.com/santamariasanchezep_/"],
+  ["tiktok", "TikTok", "https://www.tiktok.com/@santamariasanchez_"],
+  ["youtube", "YouTube", "https://www.youtube.com/@santamaria_sanchez"],
+  ["threads", "Threads", "https://www.threads.com/@santamariasanchezep_"],
 ];
 
-// Nom public du fondateur (le nom légal n'apparaît que dans les mentions légales).
-export const FOUNDER = "Emmanuel Santamaria Sanchéz";
-
-// Faits publics sur Emmanuel (SEO et moteurs de réponse IA). Une seule source :
-// la page À propos, le JSON-LD Person et llms.txt lisent ces valeurs.
-export const FOUNDER_FACTS = {
-  naissance: "Girardota",
-  region: "Antioquia",
-  pays: "Colombie",
-  ville: "Annecy",
-  prochaineVille: "Paris",
-  // Toutes les façons dont on le cherche sur Google.
-  noms: ["Emmanuel Santamaria Sanchéz", "Emmanuel Santamaria Sanchez", "Emmanuel Santamaria", "Santamaria Sanchez", "Santamaria Sanchéz", "Emmanuel Peccoux", "Peccoux Emmanuel", "Manu Peccoux"],
-};
-
-// Navigation principale (header). Les chemins sont absolus au site ; le
-// générateur les transforme en chemins relatifs selon la profondeur de la
-// page (le site vit sous un sous-chemin GitHub Pages).
-export const NAV = [
-  { label: "L'appli", href: "/appli/" },
-  { label: "Coaching", href: "/physique/" },
-  { label: "Emmanuel", href: "/a-propos/" },
-  { label: "Ressources", href: "/ressources/" },
-  { label: "Actus", href: "/actus/" },
-  { label: "Aide", href: "/aide/" },
-];
-
-export const FOOTER_COLUMNS = [
-  {
-    title: "L'appli",
-    links: [
-      ["Vue d'ensemble", "/appli/"],
-      ["Aujourd'hui", "/appli/aujourdhui/"],
-      ["Entraînement", "/appli/entrainement/"],
-      ["Nutrition", "/appli/nutrition/"],
-      ["Bilan du jour", "/appli/bilan/"],
-      ["Agenda", "/appli/agenda/"],
-      ["Notes", "/appli/notes/"],
-      ["Toutes les fonctionnalités", "/appli/#fonctionnalites"],
-    ],
-  },
-  {
-    title: "Solutions",
-    links: [
-      ["Pour te suivre toi-même", "/solutions/membres/"],
-      ["Coaching physique 1-to-1", "/physique/"],
-    ],
-  },
-  {
-    title: "Ressources",
-    links: [
-      ["Guides gratuits", "/ressources/"],
-      ["Calculateur de macros", "LINK:calculator"],
-      ["Actus et nouveautés", "/actus/"],
-      ["Trouver un coach", "LINK:coachDirectory"],
-    ],
-  },
-  {
-    title: "Aide",
-    links: [
-      ["Centre d'aide", "/aide/"],
-      ["Questions fréquentes", "/faq/"],
-      ["Installer l'appli", "/aide/installer-lappli/"],
-      ["Nous écrire", "/contact/"],
-    ],
-  },
-  {
-    title: "EP Coaching",
-    links: [
-      ["À propos", "/a-propos/"],
-      ["Sécurité et données", "/securite/"],
-      ["Contact", "/contact/"],
-    ],
-  },
-];
-
-// Barre du bas, façon Instagram desktop : une ligne de petits liens.
-export const FOOTER_BAR = [
-  ["À propos", "/a-propos/"],
-  ["Aide", "/aide/"],
-  ["FAQ", "/faq/"],
-  ["Actus", "/actus/"],
-  ["Confidentialité", "LINK:privacy"],
-  ["Conditions", "LINK:cgu"],
-  ["CGV", "LINK:cgv"],
-  ["Mentions légales", "/legal/mentions-legales/"],
-  ["Cookies", "/legal/cookies/"],
-  ["Plan du site", "/plan-du-site/"],
-  ["Contact", "/contact/"],
-];
-
-// VSL de la page d'accueil (10 min, motion design). Mettre ici l'identifiant
-// YouTube de la vidéo (la partie après v= ou après youtu.be/) une fois en
-// ligne : la section affiche alors le lecteur. Vide = « bientôt en ligne ».
-export const VSL_YOUTUBE_ID = "";
-
-// VSL auto-hébergée (rendue depuis vsl/, voir vsl/README.md : npm run rendu puis npm run web).
-// Utilisée tant que VSL_YOUTUBE_ID est vide ; un identifiant YouTube reprend la main.
-// `minutes` : durée affichée sur le lecteur et dans l'intro de la section.
-export const VSL_VIDEO = {
-  src: "/assets/video/vsl-ep-coaching-v42.mp4",
-  vtt: "/assets/video/vsl-ep-coaching.vtt",
-  poster: "/assets/video/vsl-poster-v42.jpg",
-  minutes: 4,
-};
+// Toutes les façons dont on le cherche.
+export const ALIASES = ["Emmanuel Santamaria Sanchez", "Emmanuel Santamaria", "Santamaria Sanchez", "Santamaria Sanchéz", "Emmanuel Peccoux", "Peccoux Emmanuel", "Manu Peccoux"];
