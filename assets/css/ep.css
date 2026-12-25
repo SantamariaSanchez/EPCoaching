@@ -70,11 +70,19 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.028em; line-height: 1
 .hero-pic .tel { position: absolute; left: -29%; bottom: 0; width: 60%; aspect-ratio: 620 / 700; }
 .hero-pic .tel img { height: auto; -webkit-mask: none; mask: none; }
 
-/* Ce qu'elle vit : les mots s'allument quand on descend. */
-.miroir { max-width: 940px; margin: 0 auto; padding: clamp(84px, 10vw, 140px) var(--pad); }
-.lit { font-size: clamp(25px, 3vw, 41px); line-height: 1.24; letter-spacing: -0.036em; font-weight: 480; text-wrap: pretty; }
-.lit em { display: block; margin-top: 0.7em; font-style: normal; color: var(--rose); }
-.lit w { opacity: calc(0.17 + 0.83 * var(--o, 1)); }
+/* La vidéo : couchée sur ordinateur, debout sur téléphone. */
+.film { max-width: calc(1060px + var(--pad) * 2); margin: 0 auto; padding: clamp(64px, 7vw, 104px) var(--pad) clamp(40px, 4vw, 60px); text-align: center; }
+.film h2 { max-width: 17em; margin-inline: auto; text-wrap: balance; }
+.film .lead { margin-top: 14px; }
+.film-c { position: relative; aspect-ratio: 16 / 9; margin-top: 38px; border-radius: 34px; overflow: hidden; background: var(--blush); box-shadow: 0 46px 80px -44px rgba(110, 16, 52, 0.6); }
+.film-c video { display: block; width: 100%; height: 100%; }
+.film-c:not([data-on]) video { visibility: hidden; }
+.film-c button { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.film-c button img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--out); }
+.film-c button span { position: absolute; left: 50%; bottom: 30px; display: inline-flex; align-items: center; gap: 10px; height: 60px; padding: 0 28px 0 22px; border-radius: 99px; background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--rose2); font-size: 18px; font-weight: 580; letter-spacing: -0.02em; white-space: nowrap; transform: translateX(-50%); box-shadow: inset 0 1px 0 #fff, 0 20px 40px -14px rgba(110, 16, 52, 0.5); }
+.film-c button svg { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+.film-c[data-on] button { display: none; }
+@media (hover: hover) { .film-c button:hover img { transform: scale(1.015); } .film-c button:hover span { background: #fff; } }
 
 /* 3 moments, 3 matières. */
 .appli, .methode, .semaine, .etapes, .offres, .questions { max-width: calc(var(--max) + var(--pad) * 2); margin: 0 auto; padding: clamp(52px, 5.4vw, 78px) var(--pad); }
@@ -290,7 +298,8 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.028em; line-height: 1
   .acts-2 { margin-top: 16px; font-size: 15px; }
   .tel { border-radius: 28px 28px 0 0; border-width: 6px 6px 0; }
   .hero-pic .tel { left: -12%; width: 62%; }
-  .miroir { padding-block: 84px; }
+  .film { padding-top: 60px; }
+  .film-c { aspect-ratio: 9 / 16; margin: 26px auto 0; max-width: 420px; border-radius: 28px; }
   .appli { gap: 12px; }
   .appli h2 { margin-bottom: 12px; }
   .recu { grid-template-columns: 1fr; gap: 26px; height: auto; margin-inline: calc(var(--pad) * -1 + 10px); padding: 30px 24px 0; border-radius: 30px; }

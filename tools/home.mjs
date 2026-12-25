@@ -29,9 +29,19 @@ const hero = `
       </div>
     </section>`;
 
-const miroir = `
-    <section class="miroir">
-      <p class="lit" data-lit>Tu arrives à la salle et tu sais pas par quelle machine commencer. T'as l'impression que tout le monde te regarde. Tu fais attention 2 semaines, y'a un resto le samedi, et tu lâches tout. <em>C'est normal. On t'a juste jamais montré comment faire.</em></p>
+// La vidéo dit ce qu'elle vit puis montre l'appli : le texte qui s'allumait ici répétait les mêmes phrases.
+const film = `
+    <section class="film" id="video">
+      <h2>T'es à la salle, et tu sais pas par quelle machine commencer&nbsp;?</h2>
+      <p class="lead">Regarde comment ça se passe avec l'appli.</p>
+      <div class="film-c" data-film>
+        <video controls playsinline preload="none" aria-label="Vidéo de présentation de l'appli EP Coaching, avec tout le texte à l'écran">
+          <source src="assets/video/ep-coaching-v5-haut.mp4" type="video/mp4" media="(max-width: 720px)" />
+          <source src="assets/video/ep-coaching-v5.mp4" type="video/mp4" />
+        </video>
+        <button type="button" data-film-go><picture><source srcset="assets/video/ep-coaching-v5-haut.webp" media="(max-width: 720px)" width="720" height="1280" /><img src="assets/video/ep-coaching-v5.webp" alt="" width="1280" height="720" loading="lazy" /></picture><span>${icon("play")}Voir la vidéo, 1 min 20</span></button>
+      </div>
+      <div class="suite">${go()}<p>${NOTE}</p></div>
     </section>`;
 
 const faits = (l) => `<ul class="faits">${l.map((f) => `<li>${icon("check")}${f}</li>`).join("")}</ul>`;
@@ -52,7 +62,7 @@ const semaine = `
     <section class="semaine">
       <div class="semaine-txt">
         <h2>Ta semaine déborde&nbsp;? On allège.</h2>
-        <p class="lead">Un plan que tu tiens à moitié vaut mieux qu'un plan parfait que tu lâches. Essaie.</p>
+        <p class="lead">T'as un partiel, un anniv et 3 jours de boulot ? Touche « Chargée », et regarde ce que l'appli fait de tes séances.</p>
         <div class="choix" role="group" aria-label="Ta semaine" data-choix>
           <button type="button" aria-pressed="true" data-k="ok">Tranquille</button><button type="button" aria-pressed="false" data-k="dur">Chargée</button><button type="button" aria-pressed="false" data-k="zero">J'ai tout lâché</button>
           <span aria-hidden="true"></span>
@@ -136,7 +146,7 @@ const emmanuel = `
     </section>`;
 
 export function homeBody({ faq, contact }) {
-  return `${hero}${miroir}${appli}${semaine}${etapes}${coaching}${choisir}${emmanuel}
+  return `${hero}${film}${appli}${semaine}${etapes}${coaching}${choisir}${emmanuel}
     <section class="questions" id="questions">
       <h2>Tes questions</h2>
       ${faq}

@@ -19,7 +19,7 @@
   <link rel="icon" href="favicon.ico?v=3" sizes="any" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/ep.css?v=20261224" />
+  <link rel="stylesheet" href="assets/css/ep.css?v=20261225" />
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"C'est vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, pendant 60 jours. On te demande pas de carte bancaire, donc rien ne peut être prélevé."}},{"@type":"Question","name":"Et après les 60 jours ?","acceptedAnswer":{"@type":"Answer","text":"Ton compte se met en pause, sauf si tu continues avec un accompagnement. Tes données restent là si tu reviens. Seule limite : un compte que personne n'ouvre pendant 60 jours est supprimé, et on te prévient par email avant."}},{"@type":"Question","name":"Il faut installer quelque chose ?","acceptedAnswer":{"@type":"Answer","text":"Non. L'appli s'ouvre dans ton navigateur, et tu peux l'ajouter à ton écran d'accueil comme les autres."}},{"@type":"Question","name":"J'ai jamais fait de muscu, c'est pour moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui, c'est fait pour ça. Tu commences avec quelques machines simples, expliquées une par une. Et si tu prends le coaching, tu m'envoies une vidéo quand tu veux que je regarde ton mouvement."}},{"@type":"Question","name":"Je vais devoir peser tout ce que je mange ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tu peux noter ton repas en une phrase, ou juste cocher ce qui était prévu. Peser aide au début pour apprendre les portions, et tu arrêtes quand tu veux."}},{"@type":"Question","name":"J'ai peur de devenir trop musclée.","acceptedAnswer":{"@type":"Answer","text":"Ça n'arrive pas par accident. Prendre beaucoup de muscle demande des années de travail très précis, et tu peux changer ton programme quand tu veux."}},{"@type":"Question","name":"Et si je rate une semaine ?","acceptedAnswer":{"@type":"Answer","text":"L'appli te propose moins de séances et un suivi plus simple, puis tu remontes quand ça va mieux. Une semaine ratée, ça arrive à tout le monde."}},{"@type":"Question","name":"Il me faut une salle de sport ?","acceptedAnswer":{"@type":"Answer","text":"C'est l'idéal, parce que les machines guident ton mouvement. Si t'es chez toi pour l'instant, tu le dis dans les questions et ton programme part de ce que t'as."}},{"@type":"Question","name":"Combien coûte le coaching ?","acceptedAnswer":{"@type":"Answer","text":"Je t'en parle pendant l'audit, une fois que j'ai compris où t'en es et si je peux vraiment t'aider. Si c'est pas le cas, je te le dis. L'audit est sans frais et tu décides après, tranquillement."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"EP Coaching","url":"https://santamariasanchez.github.io/EPCoaching/","inLanguage":"fr-FR"}</script>
@@ -58,8 +58,17 @@
         </div>
       </div>
     </section>
-    <section class="miroir">
-      <p class="lit" data-lit>Tu arrives à la salle et tu sais pas par quelle machine commencer. T'as l'impression que tout le monde te regarde. Tu fais attention 2 semaines, y'a un resto le samedi, et tu lâches tout. <em>C'est normal. On t'a juste jamais montré comment faire.</em></p>
+    <section class="film" id="video">
+      <h2>T'es à la salle, et tu sais pas par quelle machine commencer&nbsp;?</h2>
+      <p class="lead">Regarde comment ça se passe avec l'appli.</p>
+      <div class="film-c" data-film>
+        <video controls playsinline preload="none" aria-label="Vidéo de présentation de l'appli EP Coaching, avec tout le texte à l'écran">
+          <source src="assets/video/ep-coaching-v5-haut.mp4" type="video/mp4" media="(max-width: 720px)" />
+          <source src="assets/video/ep-coaching-v5.mp4" type="video/mp4" />
+        </video>
+        <button type="button" data-film-go><picture><source srcset="assets/video/ep-coaching-v5-haut.webp" media="(max-width: 720px)" width="720" height="1280" /><img src="assets/video/ep-coaching-v5.webp" alt="" width="1280" height="720" loading="lazy" /></picture><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>Voir la vidéo, 1 min 20</span></button>
+      </div>
+      <div class="suite"><a class="btn btn-l" href="https://ep-coaching.vercel.app/s/site/auth/client">Créer mon programme</a><p>60 jours gratuits, sans carte bancaire</p></div>
     </section>
     <section class="appli" id="appli">
       <h2>Ce que t'as dès l'inscription</h2>
@@ -82,7 +91,7 @@
     <section class="semaine">
       <div class="semaine-txt">
         <h2>Ta semaine déborde&nbsp;? On allège.</h2>
-        <p class="lead">Un plan que tu tiens à moitié vaut mieux qu'un plan parfait que tu lâches. Essaie.</p>
+        <p class="lead">T'as un partiel, un anniv et 3 jours de boulot ? Touche « Chargée », et regarde ce que l'appli fait de tes séances.</p>
         <div class="choix" role="group" aria-label="Ta semaine" data-choix>
           <button type="button" aria-pressed="true" data-k="ok">Tranquille</button><button type="button" aria-pressed="false" data-k="dur">Chargée</button><button type="button" aria-pressed="false" data-k="zero">J'ai tout lâché</button>
           <span aria-hidden="true"></span>
@@ -184,6 +193,6 @@
       <p>© 2026 EP Coaching, Annecy</p>
     </div>
   </footer>
-  <script src="assets/js/ep.js?v=20261224" defer></script>
+  <script src="assets/js/ep.js?v=20261225" defer></script>
 </body>
 </html>

@@ -1,5 +1,19 @@
 # VSL EP Coaching (motion design, Remotion)
 
+## La vidéo en ligne : v5 (25/12/2026), 81 s
+
+Une couchée (`Vsl5Large`, 1920 × 1080) et une debout (`Vsl5Haut`, 1080 × 1920), même film : `src/v5/`.
+La bille rose, c'est elle : elle traverse toutes les scènes (`bille.tsx`). Le temps vient de la voix (`voix.json`), jamais d'un chiffre posé à la main.
+
+1. Texte : `script/v5.txt` (une ligne = une phrase à l'écran, une ligne vide = une scène).
+2. `python3 scripts/voix-v5.py` (voix et temps de chaque mot), puis `python3 scripts/musique-v5.py`.
+3. `python3 scripts/ecrans-v5.py <dossier>` : les captures de l'appli, en thème Douce, 390 × 844 à 3x.
+4. `npm run preparer` (sons), puis `npx remotion render Vsl5Large out/v5/large.mp4 --crf=20` et `Vsl5Haut`.
+5. Version du site : 1280 × 720 et 720 × 1280, crf 25, dans `assets/video/`.
+
+Si Emmanuel enregistre sa voix : remplacer `public/v5/voix.mp3` et recaler `voix.json`, le reste suit.
+Tout ce qui suit décrit l'ancienne version (v42), qui n'est plus sur le site.
+
 La vidéo de vente du site, en motion design : **version 2 (13/11/2026)**, 5 scènes, 1920×1080, 30 images/s, environ 2 min 10.
 Niche : débutants et intermédiaires de 18 à 25 ans qui veulent perdre du gras sans culpabiliser.
 Tout est du code (React + [Remotion](https://www.remotion.dev)) : chaque animation est calée **au mot près**

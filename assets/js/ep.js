@@ -5,7 +5,7 @@
   const borne = (v) => Math.min(1, Math.max(0, v));
 
   // Barre du haut et bouton collé en bas (téléphone).
-  const top = $("[data-top]"), colle = $("[data-colle]"), fin = $(".fin"), lit = $("[data-lit]"), trait = $("[data-trait]");
+  const top = $("[data-top]"), colle = $("[data-colle]"), fin = $(".fin"), trait = $("[data-trait]");
   const menu = $(".top-menu");
   const ferme = () => { delete top.dataset.menu; menu.setAttribute("aria-expanded", "false"); };
   menu?.addEventListener("click", () => {
@@ -15,35 +15,17 @@
   $("#menu")?.addEventListener("click", (e) => e.target.closest("a") && ferme());
   addEventListener("keydown", (e) => e.key === "Escape" && ferme());
 
-  // Les mots s'allument au fil de la lecture.
-  let mots = [];
-  if (lit && !calme) {
-    const coupe = (n) => {
-      for (const c of [...n.childNodes]) {
-        if (c.nodeType === 3) {
-          const f = document.createDocumentFragment();
-          for (const p of c.data.split(/(\s+)/)) {
-            if (!p.trim()) { f.append(p); continue; }
-            const w = document.createElement("w"); w.textContent = p; mots.push(w); f.append(w);
-          }
-          c.replaceWith(f);
-        } else coupe(c);
-      }
-    };
-    coupe(lit);
-  }
+  // La vidéo : l'image cède la place au lecteur, avec le son.
+  const film = $("[data-film]");
+  $("[data-film-go]")?.addEventListener("click", () => { film.setAttribute("data-on", ""); const v = $("video", film); v.play(); v.focus(); });
 
   let prevu = false;
   const defile = () => {
     prevu = false;
     const y = scrollY, h = innerHeight;
     top.toggleAttribute("data-on", y > 24);
-    if (colle) colle.toggleAttribute("data-on", y > h * 0.7 && fin.getBoundingClientRect().top > h * 0.75);
-    if (mots.length) {
-      const b = lit.getBoundingClientRect();
-      const p = borne((h * 0.82 - b.top) / (b.height + h * 0.28)) * (mots.length + 5);
-      mots.forEach((w, i) => w.style.setProperty("--o", borne((p - i) / 5).toFixed(2)));
-    }
+    const f = film?.getBoundingClientRect(), video = f && f.top < h * 0.95 && f.bottom > h * 0.6;
+    if (colle) colle.toggleAttribute("data-on", !video && y > h * 0.7 && fin.getBoundingClientRect().top > h * 0.75);
     if (trait && !calme) {
       const b = trait.getBoundingClientRect();
       trait.style.setProperty("--p", borne((h * 0.86 - b.top) / Math.max(b.height, h * 0.42)).toFixed(3));
