@@ -5,8 +5,9 @@ export const APP = "https://ep-coaching.vercel.app";
 export const BUILD_DATE = process.env.SITE_DATE || new Date().toISOString().slice(0, 10);
 
 export const NAME = "Emmanuel Santamaria Sanchéz";
-// Son nom à l'état civil, celui de l'entreprise. Écrit en toutes lettres sur le
-// site depuis le 25/12/2026, à sa demande : on doit le trouver avec les 2 noms.
+// Le nom de l'entreprise individuelle (« EI » est obligatoire à côté). Il est
+// dans le pied de page et la fiche d'À propos, comme sur n'importe quel site
+// d'indépendant : jamais de phrase qui explique qu'il a 2 noms.
 export const LEGAL_NAME = "Emmanuel Peccoux";
 export const LINKS = {
   audit: `${APP}/s/site/audit`, // 30 min, sans frais, compté puis renvoyé vers la réservation
@@ -30,6 +31,7 @@ export const SOCIALS = [
   ["youtube", "YouTube", "https://www.youtube.com/@santamaria_sanchez"],
   ["threads", "Threads", "https://www.threads.com/@santamariasanchezep_"],
 ];
+export const LINKEDIN = "https://fr.linkedin.com/in/emmanuelsantamariasanch%C3%A9z";
 
 // Les pages de l'entreprise (identifiants lus dans les comptes connectés le 25/12/2026).
 export const BRAND_PAGES = ["https://www.linkedin.com/company/146645699/", "https://www.facebook.com/1300029156523458"];

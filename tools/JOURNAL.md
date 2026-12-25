@@ -977,17 +977,14 @@ le halo tournant sur une position figée et n'affecte pas le clip-path du
 portrait au-delà de sa durée réduite à 0.01ms par cette même règle
 globale (l'élément finit toujours visible, jamais bloqué à mi-reveal).
 
-## 25/12/2026, être trouvé avec les 2 noms
+## 25/12/2026, être trouvé sur son nom
 
-Demande d'Emmanuel : une recherche « Emmanuel Peccoux » ne menait nulle part.
-Le nom n'était écrit que dans les données structurées, `llms.txt` et les
-mentions légales (non indexées). Il est maintenant dans le texte visible :
-À propos (titre, description, paragraphe, photo), accueil, questions, pied de
-page de toutes les pages.
-
-- `LEGAL_NAME`, `PERSON_ID` et `ORG_ID` dans `tools/config.mjs` : le site et
-  l'appli décrivent la même personne et la même entreprise avec les mêmes
-  identifiants, au lieu de 2 fiches séparées.
+- « Emmanuel Peccoux EI » dans le pied de page et la fiche d'À propos : c'est le
+  nom de l'entreprise, sa place normale sur un site. Le nom public reste
+  Emmanuel Santamaria Sanchéz, écrit 1 fois par page. Retour d'Emmanuel : pas de
+  phrase qui explique les 2 noms, pas de prénom répété.
+- `PERSON_ID` et `ORG_ID` (`tools/config.mjs`) : le site et l'appli décrivent la
+  même personne et la même entreprise avec les mêmes identifiants.
 - La photo du lac s'appelle `emmanuel-santamaria-sanchez.webp`.
 - `<clé>.txt` à la racine : preuve IndexNow, l'appli prévient Bing quand une
   page change (`lib/indexnow.ts` dans le dépôt de l'appli).

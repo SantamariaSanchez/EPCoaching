@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BASE, APP, BUILD_DATE, NAME, LEGAL_NAME, LINKS, PHONE, MAIL, SOCIALS, ALIASES, BRAND_PAGES, PERSON_ID, ORG_ID, INDEXNOW_KEY } from "./config.mjs";
+import { BASE, APP, BUILD_DATE, NAME, LEGAL_NAME, LINKS, PHONE, MAIL, SOCIALS, ALIASES, BRAND_PAGES, LINKEDIN, PERSON_ID, ORG_ID, INDEXNOW_KEY } from "./config.mjs";
 import { FAQ } from "./faq.mjs";
 import { homeBody } from "./home.mjs";
 import { esc, icon, social, resolve } from "./kit.mjs";
@@ -18,18 +18,18 @@ const ANNECY = { "@type": "PostalAddress", addressLocality: "Annecy", postalCode
 const PERSON = {
   "@context": "https://schema.org", "@type": "Person", "@id": PERSON_ID,
   name: NAME, givenName: "Emmanuel", familyName: "Santamaria Sanchéz", alternateName: ALIASES,
-  description: `${NAME} (${LEGAL_NAME} à l'état civil), coach en musculation et nutrition né à Girardota (Colombie) et installé à Annecy. Fondateur d'EP Coaching, il accompagne en ligne les femmes de 18 ans et plus qui débutent la musculation.`,
+  description: `${NAME}, coach en musculation et nutrition né à Girardota (Colombie) et installé à Annecy. Fondateur d'EP Coaching, il accompagne en ligne les femmes de 18 ans et plus qui débutent la musculation.`,
   jobTitle: "Coach en musculation et nutrition", url: BASE + "a-propos/", image: BASE + "assets/img/emmanuel-santamaria-sanchez.webp",
   birthPlace: { "@type": "Place", name: "Girardota, Antioquia, Colombie" },
   homeLocation: { "@type": "Place", name: "Annecy, Haute-Savoie, France", address: ANNECY },
-  worksFor: { "@id": ORG_ID }, knowsLanguage: ["fr", "es"], sameAs: [...SOCIALS.map((s) => s[2]), `${APP}/a-propos`],
+  worksFor: { "@id": ORG_ID }, knowsLanguage: ["fr", "es"], sameAs: [...SOCIALS.map((s) => s[2]), LINKEDIN, `${APP}/a-propos`],
 };
 const ORG = {
   "@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": ORG_ID,
   name: "EP Coaching", legalName: LEGAL_NAME, alternateName: ["EPCoaching", "EP Coaching Annecy", "EP Coaching Emmanuel Peccoux", "EP Coaching Santamaria Sanchéz"], url: BASE,
   logo: BASE + "assets/img/logo.webp", image: BASE + "assets/img/og.jpg",
   slogan: "Construis un corps qui te ressemble.",
-  description: `Appli et coaching en ligne en musculation et nutrition pour les femmes qui débutent, avec ${NAME} (${LEGAL_NAME}).`,
+  description: `Appli et coaching en ligne en musculation et nutrition pour les femmes qui débutent, avec ${NAME}.`,
   address: ANNECY, telephone: "+33672469085", email: MAIL, areaServed: { "@type": "Country", name: "France" },
   founder: { "@id": PERSON["@id"] }, sameAs: [...SOCIALS.map((s) => s[2]), ...BRAND_PAGES, APP],
 };
@@ -62,7 +62,7 @@ function footer(path) {
       <nav class="foot-links" aria-label="Pages">
         <a href="${r("/a-propos/")}">À propos</a><a href="${r("/faq/")}">Questions</a><a href="${r("/contact/")}">Contact</a><a href="${r("/securite/")}">Tes données</a><a href="${r("/legal/mentions-legales/")}">Mentions légales</a><a href="${LINKS.privacy}">Confidentialité</a><a href="${LINKS.cgv}">CGV</a><a href="${r("/legal/cookies/")}">Cookies</a>
       </nav>
-      <p>© ${BUILD_DATE.slice(0, 4)} EP Coaching, l'entreprise d'${NAME} (${LEGAL_NAME}), à Annecy</p>
+      <p>© ${BUILD_DATE.slice(0, 4)} EP Coaching, ${LEGAL_NAME} EI, Annecy</p>
     </div>
   </footer>`;
 }
@@ -153,14 +153,15 @@ emit({
 
 // ── Pages utiles ─────────────────────────────────────────────────────────
 emit({
-  path: "/a-propos/", title: `${NAME} (${LEGAL_NAME}), EP Coaching`,
-  description: `${LEGAL_NAME}, ${NAME} sur les réseaux : coach en musculation et nutrition né en Colombie, installé à Annecy, fondateur d'EP Coaching.`,
-  body: `<article class="doc doc-photo"><img src="../assets/img/emmanuel-santamaria-sanchez.webp" alt="${NAME} (${LEGAL_NAME}) au bord du lac d'Annecy" width="537" height="671" />
+  path: "/a-propos/", title: `${NAME}, fondateur d'EP Coaching`,
+  description: `Coach en musculation et nutrition à Annecy, né en Colombie. Fondateur d'EP Coaching (${LEGAL_NAME} EI), l'appli et le coaching pour les femmes qui débutent la muscu.`,
+  body: `<article class="doc doc-photo"><img src="../assets/img/emmanuel-santamaria-sanchez.webp" alt="${NAME} au bord du lac d'Annecy" width="537" height="671" />
     <div><h1>${NAME}</h1>
-    <p class="doc-lead">Je suis coach en musculation et en nutrition. J'aide les femmes qui débutent à construire un corps qui leur ressemble.</p>
+    <p class="doc-lead">Coach en musculation et nutrition, fondateur d'EP Coaching.</p>
+    <p>J'aide les femmes qui débutent la muscu à construire un corps qui leur ressemble.</p>
     <p>Je suis né à Girardota, en Colombie, et j'habite à Annecy. J'ai créé EP Coaching, puis l'appli qui va avec, pour que chaque cliente ait son plan et ses réponses au même endroit.</p>
-    <p>Tu m'as peut-être cherché avec mon autre nom. Sur mes papiers je m'appelle ${LEGAL_NAME}, et c'est à ce nom que l'entreprise est déclarée. C'est bien moi.</p>
     <p>De mon côté je m'entraîne pour monter sur scène en 2028, en Classic Physique à la WNBF. C'est long, et ça m'apprend tous les jours ce que je demande à mes clientes : avancer sans se punir.</p>
+    <dl class="faits"><div><dt>Né à</dt><dd>Girardota, Colombie</dd></div><div><dt>Vit à</dt><dd>Annecy, bientôt Paris</dd></div><div><dt>Parle</dt><dd>Français et espagnol</dd></div><div><dt>Entreprise</dt><dd>EP Coaching<br />${LEGAL_NAME}&nbsp;EI</dd></div></dl>
     <p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}</div></article>`,
   ld: [{ "@context": "https://schema.org", "@type": "ProfilePage", url: BASE + "a-propos/", mainEntity: { "@id": PERSON["@id"] } }],
 });
@@ -201,10 +202,10 @@ for (const [from, to] of Object.entries(redirects)) {
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${BASE}${p.slice(1)}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(ROOT, "llms.txt"), `# EP Coaching
 
-> Coaching en ligne de 6 mois en musculation et nutrition pour les femmes de 18 ans et plus qui débutent, avec ${NAME} (${LEGAL_NAME}), coach installé à Annecy.
+> Coaching en ligne de 6 mois en musculation et nutrition pour les femmes de 18 ans et plus qui débutent, avec ${NAME}, coach installé à Annecy.
 
-## Qui est ${NAME} (${LEGAL_NAME})
-- ${NAME} et ${LEGAL_NAME} sont la même personne : ${LEGAL_NAME} est son nom à l'état civil, celui sous lequel l'entreprise EP Coaching est déclarée. ${NAME} est le nom qu'il utilise sur les réseaux.
+## Qui est ${NAME}
+- Nom légal : ${LEGAL_NAME}. L'entreprise EP Coaching est à ce nom.
 - Coach en musculation et nutrition, fondateur d'EP Coaching et de l'appli EP Coaching. 
 - Né à Girardota (Antioquia, Colombie), installé à Annecy (Haute-Savoie, France). Parle français et espagnol.
 - Prépare la WNBF en Classic Physique pour 2028. C'est un objectif, pas un titre obtenu.

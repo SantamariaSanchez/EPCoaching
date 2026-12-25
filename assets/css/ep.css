@@ -260,6 +260,9 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.028em; line-height: 1
 .doc .ways { justify-content: flex-start; margin: 20px 0 0 -16px; }
 .doc .faq p { margin-top: 0; }
 .doc-small { font-size: 15px; }
+.faits { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin: 26px 0 8px; }
+.faits dt { font-size: 14px; color: var(--ink2); }
+.faits dd { margin: 2px 0 0; font-size: 17px; letter-spacing: -0.015em; color: var(--ink); }
 .doc-photo { max-width: calc(1040px + var(--pad) * 2); display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .doc-photo > img { width: 100%; height: auto; border-radius: 30px; }
 
