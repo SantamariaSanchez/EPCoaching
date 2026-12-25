@@ -135,10 +135,10 @@ const emmanuel = `
     <section class="lac" id="emmanuel">
       <div class="lac-fond" aria-hidden="true"></div>
       <div class="lac-in">
-        <img src="${img("lac")}" alt="Emmanuel au bord du lac d'Annecy" width="537" height="671" loading="lazy" />
+        <img src="${img("emmanuel-santamaria-sanchez")}" alt="Emmanuel Santamaria Sanchéz au bord du lac d'Annecy" width="537" height="671" loading="lazy" />
         <div>
           <h2>Moi, c'est Emmanuel.</h2>
-          <p>Je suis né en Colombie et j'habite à Annecy. Je m'entraîne pour monter sur scène en 2028, en Classic Physique à la WNBF.</p>
+          <p><a href="a-propos/">Emmanuel Santamaria Sanchéz</a> sur les réseaux, Emmanuel Peccoux sur mes papiers. Je suis né en Colombie et j'habite à Annecy. Je m'entraîne pour monter sur scène en 2028, en Classic Physique à la WNBF.</p>
           <p>Je suis quelqu'un de très sensible, et c'est comme ça que je coache : j'écoute d'abord, et je t'apprends à perdre du gras sans t'interdire de vivre.</p>
           <p class="mots"><span>Hypersensibilité</span><span>Harmonie</span><span>Empathie</span></p>
         </div>

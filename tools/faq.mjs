@@ -9,6 +9,7 @@ export const FAQ = [
   { home: true, q: "Et si je rate une semaine ?", a: "L'appli te propose moins de séances et un suivi plus simple, puis tu remontes quand ça va mieux. Une semaine ratée, ça arrive à tout le monde." },
   { home: true, q: "Il me faut une salle de sport ?", a: "C'est l'idéal, parce que les machines guident ton mouvement. Si t'es chez toi pour l'instant, tu le dis dans les questions et ton programme part de ce que t'as." },
   { home: true, q: "Combien coûte le coaching ?", a: "Je t'en parle pendant l'audit, une fois que j'ai compris où t'en es et si je peux vraiment t'aider. Si c'est pas le cas, je te le dis. L'audit est sans frais et tu décides après, tranquillement." },
+  { q: "Qui est Emmanuel Peccoux ?", a: "C'est moi, Emmanuel Santamaria Sanchéz. Emmanuel Peccoux est mon nom sur mes papiers, celui avec lequel EP Coaching est déclaré à Annecy. Emmanuel Santamaria Sanchéz, c'est mon nom sur les réseaux." },
   { q: "Ça se passe où ?", a: "En ligne, partout en France. J'habite à Annecy, et ton programme, tes repas, tes messages et ton point de la semaine sont dans l'appli EP Coaching." },
   { q: "C'est quoi l'audit stratégique ?", a: "Un appel vidéo de 30 minutes avec moi. Tu me racontes ta semaine, ce que t'as déjà essayé et ce que tu veux. Je te dis ce que je ferais à ta place, et si le coaching peut t'aider." },
   { q: "C'est quoi le point de la semaine ?", a: "Une fois par semaine, tu m'envoies quelques photos, ton ressenti et ce qui a coincé. Je regarde et j'ajuste la suite de ton plan." },
