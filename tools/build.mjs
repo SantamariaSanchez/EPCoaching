@@ -26,7 +26,7 @@ const PERSON = {
 };
 const ORG = {
   "@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "@id": ORG_ID,
-  name: "EP Coaching", legalName: LEGAL_NAME, alternateName: ["EPCoaching", "EP Coaching Annecy", "EP Coaching Emmanuel Peccoux", "EP Coaching Santamaria Sanchéz"], url: BASE,
+  name: "EP Coaching", legalName: LEGAL_NAME, alternateName: "EPCoaching", url: BASE,
   logo: BASE + "assets/img/logo.webp", image: BASE + "assets/img/og.jpg",
   slogan: "Construis un corps qui te ressemble.",
   description: `Appli et coaching en ligne en musculation et nutrition pour les femmes qui débutent, avec ${NAME}.`,
@@ -67,6 +67,11 @@ function footer(path) {
   </footer>`;
 }
 
+const crumbs = (name, url) => ({
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: BASE }, { "@type": "ListItem", position: 2, name, item: url }],
+});
+
 function page({ path, title, description, body, ld = [], noindex = false, cls = "", light = false }) {
   const r = (h) => resolve(h, path);
   const url = BASE + path.slice(1);
@@ -93,7 +98,7 @@ function page({ path, title, description, body, ld = [], noindex = false, cls = 
   <link rel="preload" href="${r("/assets/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="${r("/assets/css/ep.css")}?v=${V}" />
   <script>document.documentElement.classList.add("js")</script>
-  ${[...ld, ORG, PERSON].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n  ")}
+  ${[...ld, ...(path === "/" ? [] : [crumbs(title, url)]), ORG, PERSON].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n  ")}
 </head>
 <body class="${cls}">
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -145,28 +150,29 @@ const contactList = `<ul class="ways">
 const homeFaq = FAQ.filter((f) => f.home);
 emit({
   path: "/", cls: "home",
-  title: "EP Coaching : l'appli et le coaching pour les femmes qui débutent la muscu",
-  description: "Réponds à quelques questions et repars avec ta première séance de muscu : ton programme, tes repas, tes progrès. 60 jours gratuits, sans carte bancaire. Coaching avec Emmanuel si tu veux quelqu'un avec toi.",
+  title: "EP Coaching : appli et coaching muscu pour les débutantes",
+  description: "Réponds à quelques questions et repars avec ta première séance de muscu : ton programme, tes repas, tes progrès. 60 jours gratuits, sans carte bancaire.",
   body: homeBody({ faq: faqHtml(homeFaq), contact: contactList }),
   ld: [faqLd(homeFaq), { "@context": "https://schema.org", "@type": "WebSite", name: "EP Coaching", url: BASE, inLanguage: "fr-FR" }],
 });
 
 // ── Pages utiles ─────────────────────────────────────────────────────────
 emit({
-  path: "/a-propos/", title: `${NAME}, fondateur d'EP Coaching`,
-  description: `Coach en musculation et nutrition à Annecy, né en Colombie. Fondateur d'EP Coaching (${LEGAL_NAME} EI), l'appli et le coaching pour les femmes qui débutent la muscu.`,
+  path: "/a-propos/", title: `${NAME}, EP Coaching (${LEGAL_NAME} EI)`,
+  description: `Coach en musculation et nutrition à Annecy, né en Colombie. Fondateur d'EP Coaching, l'appli et le coaching pour les femmes qui débutent la muscu.`,
   body: `<article class="doc doc-photo"><img src="../assets/img/emmanuel-santamaria-sanchez.webp" alt="${NAME} au bord du lac d'Annecy" width="537" height="671" />
     <div><h1>${NAME}</h1>
     <p class="doc-lead">Coach en musculation et nutrition, fondateur d'EP Coaching.</p>
-    <p>J'aide les femmes qui débutent la muscu à construire un corps qui leur ressemble.</p>
-    <p>Je suis né à Girardota, en Colombie, et j'habite à Annecy. J'ai créé EP Coaching, puis l'appli qui va avec, pour que chaque cliente ait son plan et ses réponses au même endroit.</p>
-    <p>De mon côté je m'entraîne pour monter sur scène en 2028, en Classic Physique à la WNBF. C'est long, et ça m'apprend tous les jours ce que je demande à mes clientes : avancer sans se punir.</p>
+    <p>J'aide les femmes qui débutent la muscu à construire un corps qui leur ressemble, sans s'interdire de vivre.</p>
+    <p>Le régime où tu supprimes tout, le programme parfait que tu tiens 3&nbsp;semaines : j'en veux pas. Je préfère un plan plus simple, que tu fais vraiment, et on l'adapte quand ta semaine change.</p>
+    <p>T'as pas besoin d'attendre que tout soit parfait pour commencer.</p>
+    <p>De mon côté je m'entraîne pour monter sur scène en 2028, en Classic Physique à la WNBF. C'est long, et ça m'apprend tous les jours ce que je te demande : avancer sans te punir.</p>
     <dl class="faits"><div><dt>Né à</dt><dd>Girardota, Colombie</dd></div><div><dt>Vit à</dt><dd>Annecy, bientôt Paris</dd></div><div><dt>Parle</dt><dd>Français et espagnol</dd></div><div><dt>Entreprise</dt><dd>EP Coaching<br />${LEGAL_NAME}&nbsp;EI</dd></div></dl>
     <p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}</div></article>`,
   ld: [{ "@context": "https://schema.org", "@type": "ProfilePage", url: BASE + "a-propos/", mainEntity: { "@id": PERSON["@id"] } }],
 });
 emit({ path: "/faq/", title: "Questions fréquentes sur le coaching EP", description: "Débuter la muscu, manger sans tout peser, rater une semaine, le prix, l'audit : les réponses d'Emmanuel.", body: doc("Tes questions", "", faqHtml(FAQ)), ld: [faqLd(FAQ)] });
-emit({ path: "/contact/", title: "Contacter Emmanuel, EP Coaching", description: "WhatsApp, téléphone, email, ou un audit de 30 minutes sans frais.", body: doc("On en parle ?", "Écris-moi où tu préfères. Pour un vrai point sur ta situation, réserve l'audit : 30 minutes en visio, sans frais.", `<p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}<p class="doc-small">Un souci avec l'appli ? <a href="${LINKS.support}">Ouvre l'assistance</a>.</p>`), ld: [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact EP Coaching", url: BASE + "contact/" }] });
+emit({ path: "/contact/", title: "Contacter Emmanuel, EP Coaching", description: "Écris à Emmanuel sur WhatsApp, par email ou par téléphone, ou réserve un audit de 30 minutes en visio, sans frais.", body: doc("On en parle ?", "Écris-moi où tu préfères. Pour un vrai point sur ta situation, réserve l'audit : 30 minutes en visio, sans frais.", `<p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}<p class="doc-small">Un souci avec l'appli ? <a href="${LINKS.support}">Ouvre l'assistance</a>.</p>`), ld: [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact EP Coaching", url: BASE + "contact/" }] });
 emit({
   path: "/securite/", title: "Tes données dans l'appli EP Coaching", description: "Accès cloisonnés, photos privées, connexion chiffrée, données hébergées dans l'Union européenne.",
   body: doc("Tes données restent à toi", "", `<h2>Qui voit quoi</h2><p>Tu vois tes données, et ton coach voit celles de ses clientes. Cette règle est appliquée directement dans la base de données.</p>

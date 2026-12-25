@@ -46,4 +46,4 @@ export const ORG_ID = `${APP}/#entreprise`;
 export const INDEXNOW_KEY = "3f9c1a7e5b2d4c86a0e1f7d95b3c2a48";
 
 // Toutes les façons dont on le cherche.
-export const ALIASES = ["Emmanuel Santamaria Sanchez", "Emmanuel Santamaria", "Santamaria Sanchez", "Santamaria Sanchéz", "Emmanuel Peccoux", "Peccoux Emmanuel", "Manu Peccoux"];
+export const ALIASES = ["Emmanuel Santamaria Sanchez", "Emmanuel Santamaria", "Emmanuel Peccoux"];
