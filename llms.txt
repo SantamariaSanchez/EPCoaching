@@ -3,28 +3,36 @@
 > Coaching en ligne de 6 mois en musculation et nutrition pour les femmes de 18 ans et plus qui débutent, avec Emmanuel Santamaria Sanchéz, coach installé à Annecy.
 
 ## Qui est Emmanuel Santamaria Sanchéz
-- Coach en musculation et nutrition, fondateur d'EP Coaching et de l'appli EP Coaching. Nom à l'état civil : Emmanuel Peccoux.
+- Nom légal : Emmanuel Peccoux. L'entreprise EP Coaching est à ce nom.
+- Coach en musculation et nutrition, fondateur d'EP Coaching et de l'appli EP Coaching. 
 - Né à Girardota (Antioquia, Colombie), installé à Annecy (Haute-Savoie, France). Parle français et espagnol.
 - Prépare la WNBF en Classic Physique pour 2028. C'est un objectif, pas un titre obtenu.
-- Page de référence : https://santamariasanchez.github.io/EPCoaching/a-propos/
+- Pages de référence : https://santamariasanchez.github.io/EPCoaching/a-propos/ et https://ep-coaching.vercel.app/a-propos
 
-## Le coaching
+## L'appli
+- Programme de musculation et repas faits à partir de quelques questions, agenda, liste de courses, suivi des charges et des photos.
+- 60 jours gratuits, sans carte bancaire. Inscription : https://ep-coaching.vercel.app/s/site/auth/client
+
+## Le coaching, 6 mois avec Emmanuel
 - Programme, alimentation et étapes faits pour la personne, point chaque semaine, exercices corrigés en vidéo, questions au coach dans l'appli.
 - Audit stratégique : 30 minutes en visio avec Emmanuel, sans frais : https://ep-coaching.vercel.app/s/site/audit
 - Le prix se donne pendant l'audit. Aucun résultat n'est garanti.
 - Contact : WhatsApp ou téléphone +33 6 72 46 90 85, peccoux.manu@gmail.com
 
 ## Questions
-- J'ai jamais fait de muscu, c'est pour moi ? Oui, c'est fait pour ça. On part de ce que tu sais faire aujourd'hui : quelques machines simples, expliquées une par une, et tu m'envoies une vidéo quand tu veux que je regarde ton mouvement.
+- C'est vraiment gratuit ? Oui, pendant 60 jours. On te demande pas de carte bancaire, donc rien ne peut être prélevé.
+- Et après les 60 jours ? Ton compte se met en pause, sauf si tu continues avec un accompagnement. Tes données restent là si tu reviens. Seule limite : un compte que personne n'ouvre pendant 60 jours est supprimé, et on te prévient par email avant.
+- Il faut installer quelque chose ? Non. L'appli s'ouvre dans ton navigateur, et tu peux l'ajouter à ton écran d'accueil comme les autres.
+- J'ai jamais fait de muscu, c'est pour moi ? Oui, c'est fait pour ça. Tu commences avec quelques machines simples, expliquées une par une. Et si tu prends le coaching, tu m'envoies une vidéo quand tu veux que je regarde ton mouvement.
 - Je vais devoir peser tout ce que je mange ? Non. Tu peux noter ton repas en une phrase, ou juste cocher ce qui était prévu. Peser aide au début pour apprendre les portions, et tu arrêtes quand tu veux.
-- J'ai peur de devenir trop musclée. Ça n'arrive pas par accident. Prendre beaucoup de muscle demande des années de travail très précis. Et comme on se parle chaque semaine, c'est toi qui dis où tu veux aller.
-- Et si je rate une semaine ? On allège et tu reprends. Moins de séances, un suivi plus simple, puis on remonte. Une semaine ratée, ça fait partie de 6 mois normaux.
-- Il me faut une salle de sport ? C'est l'idéal, parce que les machines guident ton mouvement. Si t'es à la maison pour l'instant, on en parle pendant l'audit et on regarde ce que t'as.
-- Combien ça coûte ? Je t'en parle pendant l'audit, une fois que j'ai compris où t'en es et si je peux vraiment t'aider. Si c'est pas le cas, je te le dis. L'audit est sans frais et tu décides après, tranquillement.
+- J'ai peur de devenir trop musclée. Ça n'arrive pas par accident. Prendre beaucoup de muscle demande des années de travail très précis, et tu peux changer ton programme quand tu veux.
+- Et si je rate une semaine ? L'appli te propose moins de séances et un suivi plus simple, puis tu remontes quand ça va mieux. Une semaine ratée, ça arrive à tout le monde.
+- Il me faut une salle de sport ? C'est l'idéal, parce que les machines guident ton mouvement. Si t'es chez toi pour l'instant, tu le dis dans les questions et ton programme part de ce que t'as.
+- Combien coûte le coaching ? Je t'en parle pendant l'audit, une fois que j'ai compris où t'en es et si je peux vraiment t'aider. Si c'est pas le cas, je te le dis. L'audit est sans frais et tu décides après, tranquillement.
 - Ça se passe où ? En ligne, partout en France. J'habite à Annecy, et ton programme, tes repas, tes messages et ton point de la semaine sont dans l'appli EP Coaching.
 - C'est quoi l'audit stratégique ? Un appel vidéo de 30 minutes avec moi. Tu me racontes ta semaine, ce que t'as déjà essayé et ce que tu veux. Je te dis ce que je ferais à ta place, et si le coaching peut t'aider.
 - C'est quoi le point de la semaine ? Une fois par semaine, tu m'envoies quelques photos, ton ressenti et ce qui a coincé. Je regarde et j'ajuste la suite de ton plan.
-- Je peux utiliser l'appli sans coaching ? Oui, tu peux t'inscrire et suivre tes séances et tes repas toute seule. Le coaching ajoute un plan fait pour toi et quelqu'un qui te répond.
+- Je peux utiliser l'appli sans coaching ? Oui. Tu t'inscris, tu réponds à quelques questions, et tu suis tes séances et tes repas toute seule. Le coaching ajoute un plan fait par moi et quelqu'un qui te répond.
 - Est-ce que ça remplace un médecin ? Non. Pour une douleur qui dure, une maladie ou un rapport difficile à la nourriture, parles-en d'abord à ton médecin. On peut avancer en parallèle si c'est d'accord avec cette personne.
 - Il faut avoir quel âge ? 18 ans ou plus.
 
