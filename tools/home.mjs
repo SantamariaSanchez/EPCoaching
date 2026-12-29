@@ -14,8 +14,8 @@ const hero = `
       <canvas class="satin" data-satin="jour" aria-hidden="true"></canvas>
       <div class="hero-in">
         <div class="hero-txt">
-          <h1><span>Repars aujourd'hui</span> <span>avec ta première</span> <span>séance de muscu.</span></h1>
-          <p class="lead">Tu réponds à quelques questions, l'appli te fait ton programme et tes repas. Quand t'arrives à la salle, tu sais par quelle machine commencer.</p>
+          <h1><span>Tu vas à la salle,</span> <span>et t'arrives pas</span> <span>à ton objectif&nbsp;?</span></h1>
+          <p class="lead">Tu réponds à quelques questions, l'appli te fait ton programme et tes repas, pour ce que tu veux et le temps que t'as. Quand t'arrives à la salle, tu sais quoi faire.</p>
           <div class="acts">
             ${go()}
             <span class="acts-note">${NOTE.replace(", ", ", <br />")}</span>
@@ -106,7 +106,7 @@ const coaching = `
           <p>Tu gardes ce que t'aimes. Le resto du samedi rentre dans le plan.</p>
           <div class="plat" aria-hidden="true">
             <div class="anneau"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="51" /><circle class="anneau-v" cx="60" cy="60" r="51" pathLength="100" /></svg><span>Samedi<b>C'est bon</b></span></div>
-            <p class="saisie"><i>${icon("pen")}</i><span data-type="resto avec les filles">resto avec les filles</span></p>
+            <p class="saisie"><i>${icon("pen")}</i><span data-type="resto avec des potes">resto avec des potes</span></p>
           </div>
         </article>
         <article class="scene nuit" data-scene>
@@ -124,7 +124,7 @@ const coaching = `
 const carte = (cls, t, sous, l, bouton, note) => `<article class="offre ${cls}"><h3>${t}</h3><p class="offre-s">${sous}</p>${faits(l)}${bouton}<p class="offre-n">${note}</p></article>`;
 const choisir = `
     <section class="offres" id="choisir">
-      <h2>Seule, ou avec moi&nbsp;?</h2>
+      <h2>De ton côté, ou avec moi&nbsp;?</h2>
       <div class="offres-2">
         ${carte("o-appli", "Avec l'appli", "Tu commences aujourd'hui", ["Ton programme, fait à partir de tes réponses", "Tes repas et ta liste de courses", "Ta semaine rangée dans l'agenda", "Tes charges, tes photos, tes progrès"], go(), NOTE)}
         ${carte("o-moi", "Avec l'appli et moi", "6 mois, ensemble", ["Tout ce qu'il y a dans l'appli", "Un plan que je fais à partir de ta vraie semaine", "Tes mouvements corrigés en vidéo", "Un point chaque semaine", "Tes questions, et c'est moi qui réponds"], `<a class="btn btn-l btn-clair" href="${LINKS.audit}">Réserver mon audit</a>`, "30 min en visio, sans frais. Si je peux pas t'aider, je te le dis.")}
@@ -138,8 +138,8 @@ const emmanuel = `
         <img src="${img("emmanuel-santamaria-sanchez")}" alt="Emmanuel Santamaria Sanchéz au bord du lac d'Annecy" width="537" height="671" loading="lazy" />
         <div>
           <h2>Moi, c'est Emmanuel.</h2>
-          <p>Je suis né en Colombie et j'habite à Annecy. J'ai commencé la salle à 14 ans, et je m'entraîne pour monter sur scène en 2028, en Classic Physique à la WNBF.</p>
-          <p>J'aime écouter et aider, et c'est comme ça que je coache : je t'écoute d'abord, et je t'apprends à perdre du gras sans t'interdire de vivre.</p>
+          <p>Je suis né en Colombie et j'habite à Annecy. J'ai commencé la salle à 14 ans, et je m'entraîne pour monter sur scène en 2028, en Classic Physique.</p>
+          <p>J'aime écouter et aider, et c'est comme ça que je coache : je t'écoute d'abord, et je t'aide à arriver à ton objectif sans t'interdire de vivre.</p>
           <p class="mots"><span>Hypersensibilité</span><span>Harmonie</span><span>Empathie</span></p>
         </div>
       </div>

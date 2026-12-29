@@ -18,7 +18,7 @@ const ANNECY = { "@type": "PostalAddress", addressLocality: "Annecy", postalCode
 const PERSON = {
   "@context": "https://schema.org", "@type": "Person", "@id": PERSON_ID,
   name: NAME, givenName: "Emmanuel", familyName: "Santamaria Sanchéz", alternateName: ALIASES,
-  description: `${NAME}, coach en musculation et nutrition né à Girardota (Colombie) et installé à Annecy. Fondateur d'EP Coaching, il accompagne en ligne les femmes de 18 ans et plus qui débutent la musculation.`,
+  description: `${NAME}, coach en musculation et nutrition né à Girardota (Colombie) et installé à Annecy. Fondateur d'EP Coaching, il accompagne en ligne des femmes et des hommes de 18 ans et plus : perdre du gras, prendre du muscle ou reprendre la salle.`,
   jobTitle: "Coach en musculation et nutrition", url: BASE + "a-propos/", image: BASE + "assets/img/emmanuel-santamaria-sanchez.webp",
   birthPlace: { "@type": "Place", name: "Girardota, Antioquia, Colombie" },
   homeLocation: { "@type": "Place", name: "Annecy, Haute-Savoie, France", address: ANNECY },
@@ -29,7 +29,7 @@ const ORG = {
   name: "EP Coaching", legalName: LEGAL_NAME, alternateName: "EPCoaching", url: BASE,
   logo: BASE + "assets/img/logo.webp", image: BASE + "assets/img/og.jpg",
   slogan: "Construis un corps qui te ressemble.",
-  description: `Appli et coaching en ligne en musculation et nutrition pour les femmes qui débutent, avec ${NAME}.`,
+  description: `Appli et coaching en ligne en musculation et nutrition, faits pour chaque personne, avec ${NAME}.`,
   address: ANNECY, telephone: "+33672469085", email: MAIL, areaServed: { "@type": "Country", name: "France" },
   founder: { "@id": PERSON["@id"] }, sameAs: [...SOCIALS.map((s) => s[2]), ...BRAND_PAGES, APP],
 };
@@ -150,8 +150,8 @@ const contactList = `<ul class="ways">
 const homeFaq = FAQ.filter((f) => f.home);
 emit({
   path: "/", cls: "home",
-  title: "EP Coaching : appli et coaching muscu pour les débutantes",
-  description: "Réponds à quelques questions et repars avec ta première séance de muscu : ton programme, tes repas, tes progrès. 60 jours gratuits, sans carte bancaire.",
+  title: "Emmanuel Santamaria Sanchéz, coach sportif en ligne",
+  description: "Tu vas à la salle et t'arrives pas à ton objectif ? Ton programme, tes repas et tes progrès dans une seule appli. 60 jours gratuits, sans carte bancaire.",
   body: homeBody({ faq: faqHtml(homeFaq), contact: contactList }),
   ld: [faqLd(homeFaq), { "@context": "https://schema.org", "@type": "WebSite", name: "EP Coaching", url: BASE, inLanguage: "fr-FR" }],
 });
@@ -159,14 +159,14 @@ emit({
 // ── Pages utiles ─────────────────────────────────────────────────────────
 emit({
   path: "/a-propos/", title: `${NAME}, EP Coaching (${LEGAL_NAME} EI)`,
-  description: `Coach en musculation et nutrition à Annecy, né en Colombie. Fondateur d'EP Coaching, l'appli et le coaching pour les femmes qui débutent la muscu.`,
+  description: `Coach en musculation et nutrition né en Colombie, installé à Annecy. Il aide en ligne ceux qui vont à la salle et n'arrivent pas à leur objectif.`,
   body: `<article class="doc doc-photo"><img src="../assets/img/emmanuel-santamaria-sanchez.webp" alt="${NAME} au bord du lac d'Annecy" width="537" height="671" />
     <div><h1>${NAME}</h1>
     <p class="doc-lead">Coach en musculation et nutrition, fondateur d'EP Coaching.</p>
-    <p>J'aide les femmes qui débutent la muscu à construire un corps qui leur ressemble, sans s'interdire de vivre.</p>
+    <p>Tu vas à la salle, tu fais des efforts, et t'as pas ce que tu veux. Perdre du gras, prendre du muscle, reprendre après un arrêt : je t'aide à y arriver, sans t'interdire de vivre.</p>
     <p>Le régime où tu supprimes tout, le programme parfait que tu tiens 3&nbsp;semaines : j'en veux pas. Je préfère un plan plus simple, que tu fais vraiment, et on l'adapte quand ta semaine change.</p>
     <p>T'as pas besoin d'attendre que tout soit parfait pour commencer.</p>
-    <p>De mon côté je m'entraîne pour monter sur scène en 2028, en Classic Physique à la WNBF. C'est long, et ça m'apprend tous les jours ce que je te demande : avancer sans te punir.</p>
+    <p>De mon côté je m'entraîne pour monter sur scène en 2028, en Classic Physique. C'est long, et ça m'apprend tous les jours ce que je te demande : avancer sans te punir.</p>
     <dl class="faits"><div><dt>Né à</dt><dd>Girardota, Colombie</dd></div><div><dt>Vit à</dt><dd>Annecy, bientôt Paris</dd></div><div><dt>Parle</dt><dd>Français et espagnol</dd></div><div><dt>Entreprise</dt><dd>EP Coaching<br />${LEGAL_NAME}&nbsp;EI</dd></div></dl>
     <p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}</div></article>`,
   ld: [{ "@context": "https://schema.org", "@type": "ProfilePage", url: BASE + "a-propos/", mainEntity: { "@id": PERSON["@id"] } }],
@@ -175,7 +175,7 @@ emit({ path: "/faq/", title: "Questions fréquentes sur le coaching EP", descrip
 emit({ path: "/contact/", title: "Contacter Emmanuel, EP Coaching", description: "Écris à Emmanuel sur WhatsApp, par email ou par téléphone, ou réserve un audit de 30 minutes en visio, sans frais.", body: doc("On en parle ?", "Écris-moi où tu préfères. Pour un vrai point sur ta situation, réserve l'audit : 30 minutes en visio, sans frais.", `<p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}<p class="doc-small">Un souci avec l'appli ? <a href="${LINKS.support}">Ouvre l'assistance</a>.</p>`), ld: [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact EP Coaching", url: BASE + "contact/" }] });
 emit({
   path: "/securite/", title: "Tes données dans l'appli EP Coaching", description: "Accès cloisonnés, photos privées, connexion chiffrée, données hébergées dans l'Union européenne.",
-  body: doc("Tes données restent à toi", "", `<h2>Qui voit quoi</h2><p>Tu vois tes données, et ton coach voit celles de ses clientes. Cette règle est appliquée directement dans la base de données.</p>
+  body: doc("Tes données restent à toi", "", `<h2>Qui voit quoi</h2><p>Tu vois tes données, et ton coach voit celles de ses clients. Cette règle est appliquée directement dans la base de données.</p>
   <h2>Tes photos</h2><p>Elles sont rangées dans un espace privé, accessible par des liens qui expirent.</p>
   <h2>Où elles sont</h2><p>La base de données est hébergée en Allemagne, dans l'Union européenne. Les échanges avec l'appli sont chiffrés (HTTPS). Les paiements passent par Stripe : EP Coaching ne garde pas tes coordonnées bancaires.</p>
   <h2>Partir quand tu veux</h2><p>Dans l'appli, ouvre Plus puis Paramètres : tu peux exporter tes données ou supprimer ton compte toi-même.</p>
@@ -208,13 +208,13 @@ for (const [from, to] of Object.entries(redirects)) {
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${BASE}${p.slice(1)}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(ROOT, "llms.txt"), `# EP Coaching
 
-> Coaching en ligne de 6 mois en musculation et nutrition pour les femmes de 18 ans et plus qui débutent, avec ${NAME}, coach installé à Annecy.
+> Coaching en ligne de 6 mois en musculation et nutrition avec ${NAME}, coach installé à Annecy. Pour les femmes et les hommes de 18 ans et plus qui vont à la salle et n'arrivent pas à leur objectif.
 
 ## Qui est ${NAME}
 - Nom légal : ${LEGAL_NAME}. L'entreprise EP Coaching est à ce nom.
 - Coach en musculation et nutrition, fondateur d'EP Coaching et de l'appli EP Coaching. 
 - Né à Girardota (Antioquia, Colombie), installé à Annecy (Haute-Savoie, France). Parle français et espagnol.
-- Prépare la WNBF en Classic Physique pour 2028. C'est un objectif, pas un titre obtenu.
+- S'entraîne pour monter sur scène en 2028, en Classic Physique. C'est un objectif, pas un titre obtenu.
 - Pages de référence : ${BASE}a-propos/ et ${APP}/a-propos
 
 ## L'appli
