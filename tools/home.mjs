@@ -24,7 +24,7 @@ const hero = `
         </div>
         <div class="hero-pic">
           <div class="ombre"><img src="${img("emmanuel")}" alt="Emmanuel en débardeur rose, devant un miroir" width="446" height="789" fetchpriority="high" /></div>
-          ${phone("app-pret", "Écran de l'appli : Ton appli est prête, 3 séances par semaine, fessiers et dos", 763, false)}
+          ${phone("app-jour", "Écran d'accueil de l'appli : la séance du jour et le bouton Démarrer", 763, false)}
         </div>
       </div>
     </section>`;
@@ -41,7 +41,7 @@ const film = `
         </video>
         <button type="button" data-film-go><picture><source srcset="assets/video/ep-coaching-v5-haut.webp" media="(max-width: 720px)" width="720" height="1280" /><img src="assets/video/ep-coaching-v5.webp" alt="" width="1280" height="720" loading="lazy" /></picture><span>${icon("play")}Voir la vidéo, 1 min 20</span></button>
       </div>
-      <div class="suite">${go()}<p>${NOTE}</p></div>
+      <div class="suite">${go()}</div>
     </section>`;
 
 const faits = (l) => `<ul class="faits">${l.map((f) => `<li>${icon("check")}${f}</li>`).join("")}</ul>`;
@@ -54,15 +54,15 @@ const appli = `
     <section class="appli" id="appli">
       <h2>Ce que t'as dès l'inscription</h2>
 ${bloc("r-salle", "Ton programme", "Des machines simples, dans l'ordre, avec le nombre de séries. Tu valides, et la fois d'après tes charges sont déjà notées.", ["2 à 6 séances par semaine, c'est toi qui choisis", "En salle ou chez toi", "Les muscles que tu veux en premier"], "app-seance", "Écran d'une séance : presse à cuisses, 3 séries", 1033)}
-${bloc("r-table", "Tes repas", "T'écris « une pizza et un tiramisu » et l'appli compte. Si t'as pas envie de compter, tu coches ce qui était prévu et tu passes à autre chose.", ["Un plan, tes calories, ou juste noter", "Ta liste de courses se fait avec", "Végé, sans gluten, sans lactose"], "app-repas", "Écran des repas : ce qu'il reste à manger et le dîner prévu", 1129)}
-${bloc("r-nuit", "Tes progrès", "Y'a des semaines où ton poids bouge pas. Là, tu vois le reste : tes charges qui montent, tes séances tenues, tes photos côte à côte.", ["Tes records, exercice par exercice", "Tes photos restent privées", "Une flamme qui compte tes jours"], "app-progres", "Écran de la semaine : habitudes tenues et records battus", 1176)}
+${bloc("r-table", "Tes repas", "T'écris « une pizza et un tiramisu » et l'appli compte. Si t'as pas envie de compter, tu coches ce qui était prévu et tu passes à autre chose.", ["Un plan, tes calories, ou juste noter", "Ta liste de courses se fait avec", "Végé, sans gluten, sans lactose"], "app-repas", "Écran des repas : ce qu'il reste à manger et le dîner prévu", 1056)}
+${bloc("r-nuit", "Tes progrès", "Y'a des semaines où ton poids bouge pas. Là, tu vois le reste : tes charges qui montent, tes séances tenues, tes photos côte à côte.", ["Tes records, exercice par exercice", "Tes photos restent privées", "Une flamme qui compte tes jours"], "app-progres", "Écran de la semaine : séances faites, poids, pas et habitudes tenues", 935)}
     </section>`;
 
 const semaine = `
     <section class="semaine">
       <div class="semaine-txt">
         <h2>Ta semaine déborde&nbsp;? On allège.</h2>
-        <p class="lead">T'as un partiel, un anniv et 3 jours de boulot ? Touche « Chargée », et regarde ce que l'appli fait de tes séances.</p>
+        <p class="lead">T'as un anniv, un déménagement et 3 jours de boulot ? Touche « Chargée », et regarde ce que l'appli fait de tes séances.</p>
         <div class="choix" role="group" aria-label="Ta semaine" data-choix>
           <button type="button" aria-pressed="true" data-k="ok">Tranquille</button><button type="button" aria-pressed="false" data-k="dur">Chargée</button><button type="button" aria-pressed="false" data-k="zero">J'ai tout lâché</button>
           <span aria-hidden="true"></span>
@@ -71,8 +71,8 @@ const semaine = `
       <div class="agenda" data-agenda="ok">
         <div class="agenda-j" aria-hidden="true">${DAYS.map((d) => `<span>${d}</span>`).join("")}</div>
         <div class="agenda-g" aria-hidden="true">
-          <b class="blk seance a">Jambes</b><b class="blk seance b">Dos, bras</b><b class="blk seance c">Fesses</b>
-          <b class="blk vie d">Cours</b><b class="blk vie e">Boulot</b><b class="blk vie f">Anniv de Léa</b><b class="blk pas g">Marche</b>
+          <b class="blk seance a">Jambes</b><b class="blk seance b">Dos, bras</b><b class="blk seance c">Corps entier</b>
+          <b class="blk vie d">Cartons</b><b class="blk vie e">Boulot</b><b class="blk vie f">Anniv de Léa</b><b class="blk pas g">Marche</b>
         </div>
         <p class="agenda-m" aria-live="polite" data-agenda-m>3 séances de 45 minutes. On y va.</p>
       </div>
@@ -87,7 +87,7 @@ const etapes = `
         ${etape("question", "Tu réponds à quelques questions", "Ce que tu veux, tes jours, où tu t'entraînes et ce que tu manges.")}
         ${etape("haltere", "Tu ouvres ta séance", "Elle est dans l'appli, avec l'échauffement. T'as plus qu'à y aller.")}
       </ol>
-      <div class="suite">${go("Commencer")}<p>${NOTE}</p></div>
+      <div class="suite">${go("Commencer")}</div>
     </section>`;
 
 const exo = (pic, name, kg, i) => `<li style="--i:${i}"><img src="${img(pic)}" alt="" width="52" height="52" loading="lazy" /><span>${name}<small>3 séries</small></span><b data-count="${kg}">${kg}<small>kg</small></b><i>${icon("check")}</i></li>`;
