@@ -105,6 +105,14 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.028em; line-height: 1
 .methode h2 { margin-bottom: 14px; }
 .methode .lead { margin-bottom: 34px; }
 
+.temps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; margin-top: 46px; }
+.temps li { position: relative; padding-top: 26px; }
+.temps li::before { content: ""; position: absolute; left: 0; right: -28px; top: 5px; height: 1px; background: var(--line); }
+.temps li:last-child::before { right: 0; }
+.temps li::after { content: ""; position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--rose); }
+.temps h3 { font-size: 18px; }
+.temps p { margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--ink2); text-wrap: pretty; }
+
 /* 2 façons de commencer. */
 .offres h2 { text-align: center; }
 .offres-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 940px; margin: 34px auto 0; }
@@ -281,6 +289,7 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.028em; line-height: 1
   .acts { flex-wrap: wrap; gap: 14px 20px; }
   .hero-pic .tel { left: -14%; width: 56%; }
   .trio { grid-template-columns: repeat(2, 1fr); }
+  .temps { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
   .trio .nuit { grid-column: 1 / -1; min-height: 420px; }
   .semaine { grid-template-columns: 1fr; }
 }
@@ -320,6 +329,12 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.028em; line-height: 1
   .hero::before { background: linear-gradient(rgba(255, 241, 244, 0.9) 34%, rgba(255, 238, 242, 0) 62%); }
   .exos, .plat, .chat { margin-top: 34px; }
   .methode h2 { margin-bottom: 24px; }
+  .temps { grid-template-columns: 1fr; row-gap: 0; margin-top: 34px; }
+  .temps li { padding: 0 0 24px 30px; }
+  .temps li:last-child { padding-bottom: 0; }
+  .temps li::before { left: 5px; right: auto; top: 6px; bottom: -6px; width: 1px; height: auto; }
+  .temps li:last-child::before { display: none; }
+  .temps li::after { top: 6px; }
   .choix { display: grid; grid-auto-columns: 1fr; }
   .choix button { padding: 0 4px; font-size: 15px; }
   .agenda { padding: 16px 8px 10px; margin-inline: calc(var(--pad) * -1 + 10px); border-radius: 28px; }

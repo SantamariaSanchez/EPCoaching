@@ -91,6 +91,13 @@ const etapes = `
     </section>`;
 
 const exo = (pic, name, kg, i) => `<li style="--i:${i}"><img src="${img(pic)}" alt="" width="52" height="52" loading="lazy" /><span>${name}<small>3 séries</small></span><b data-count="${kg}">${kg}<small>kg</small></b><i>${icon("check")}</i></li>`;
+// Ce qui change au fil des 6 mois : mêmes repères que l'appli (COACHING_STAGES), aucune date promise.
+const TEMPS = [
+  ["Les 3 premières semaines", "On cale ton plan dans ta vraie semaine, et je corrige tes mouvements."],
+  ["Ensuite", "Tu mets plus lourd, et on change ce qui coince au fur et à mesure."],
+  ["Vers 3 à 4 mois", "En général, c'est là que ça commence à se voir. Ça dépend de toi et de ton point de départ."],
+  ["Le dernier mois", "On fait le bilan, et tu sais continuer sans moi."],
+];
 const coaching = `
     <section class="methode" id="coaching">
       <h2>Et si tu veux quelqu'un avec toi</h2>
@@ -119,6 +126,7 @@ const coaching = `
           </div>
         </article>
       </div>
+      <ol class="temps">${TEMPS.map(([quand, quoi]) => `<li><h3>${quand}</h3><p>${quoi}</p></li>`).join("")}</ol>
     </section>`;
 
 const carte = (cls, t, sous, l, bouton, note) => `<article class="offre ${cls}"><h3>${t}</h3><p class="offre-s">${sous}</p>${faits(l)}${bouton}<p class="offre-n">${note}</p></article>`;
