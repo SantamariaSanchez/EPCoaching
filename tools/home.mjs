@@ -55,13 +55,13 @@ const appli = `
       <h2>Ce que t'as dès l'inscription</h2>
 ${bloc("r-salle", "Ton programme", "Des machines simples, dans l'ordre, avec le nombre de séries. Tu valides, et la fois d'après tes charges sont déjà notées.", ["2 à 6 séances par semaine, c'est toi qui choisis", "En salle ou chez toi", "Les muscles que tu veux en premier"], "app-seance", "Écran d'une séance : presse à cuisses, 3 séries", 1033)}
 ${bloc("r-table", "Tes repas", "T'écris « une pizza et un tiramisu » et l'appli compte. Si t'as pas envie de compter, tu coches ce qui était prévu et tu passes à autre chose.", ["Un plan, tes calories, ou juste noter", "Ta liste de courses se fait avec", "Végé, sans gluten, sans lactose"], "app-repas", "Écran des repas : ce qu'il reste à manger et le dîner prévu", 1056)}
-${bloc("r-nuit", "Tes progrès", "Y'a des semaines où ton poids bouge pas. Là, tu vois le reste : tes charges qui montent, tes séances tenues, tes photos côte à côte.", ["Tes records, exercice par exercice", "Tes photos restent privées", "Une flamme qui compte tes jours"], "app-progres", "Écran de la semaine : séances faites, poids, pas et habitudes tenues", 935)}
+${bloc("r-nuit", "Tes progrès", "Y'a des semaines où ton poids bouge pas. Là, tu vois le reste : tes charges qui montent, tes séances faites, tes photos côte à côte.", ["Tes records, exercice par exercice", "Tes photos restent privées", "Une flamme qui compte tes jours"], "app-progres", "Écran de la semaine : séances faites, poids, pas et habitudes tenues", 935)}
     </section>`;
 
 const semaine = `
     <section class="semaine">
       <div class="semaine-txt">
-        <h2>Ta semaine déborde&nbsp;? On allège.</h2>
+        <h2>T'as pas le temps cette semaine&nbsp;? On s'adapte.</h2>
         <p class="lead">T'as un anniv, un déménagement et 3 jours de boulot ? Touche « Chargée », et regarde ce que l'appli fait de tes séances.</p>
         <div class="choix" role="group" aria-label="Ta semaine" data-choix>
           <button type="button" aria-pressed="true" data-k="ok">Tranquille</button><button type="button" aria-pressed="false" data-k="dur">Chargée</button><button type="button" aria-pressed="false" data-k="zero">J'ai tout lâché</button>
@@ -93,8 +93,8 @@ const etapes = `
 const exo = (pic, name, kg, i) => `<li style="--i:${i}"><img src="${img(pic)}" alt="" width="52" height="52" loading="lazy" /><span>${name}<small>3 séries</small></span><b data-count="${kg}">${kg}<small>kg</small></b><i>${icon("check")}</i></li>`;
 // Ce qui change au fil des 6 mois : mêmes repères que l'appli (COACHING_STAGES), aucune date promise.
 const TEMPS = [
-  ["Les 3 premières semaines", "On cale ton plan dans ta vraie semaine, et je corrige tes mouvements."],
-  ["Ensuite", "Tu mets plus lourd, et on change ce qui coince au fur et à mesure."],
+  ["Les 3 premières semaines", "On adapte ton plan à ton emploi du temps, et je corrige tes mouvements."],
+  ["Ensuite", "Tu mets plus lourd, et on change ce qui bloque au fur et à mesure."],
   ["Vers 3 à 4 mois", "En général, c'est là que ça commence à se voir. Ça dépend de toi et de ton point de départ."],
   ["Le dernier mois", "On fait le bilan, et tu sais continuer sans moi."],
 ];
@@ -135,7 +135,7 @@ const choisir = `
       <h2>De ton côté, ou avec moi&nbsp;?</h2>
       <div class="offres-2">
         ${carte("o-appli", "Avec l'appli", "Tu commences aujourd'hui", ["Ton programme, fait à partir de tes réponses", "Tes repas et ta liste de courses", "Ta semaine rangée dans l'agenda", "Tes charges, tes photos, tes progrès"], go(), NOTE)}
-        ${carte("o-moi", "Avec l'appli et moi", "6 mois, ensemble", ["Tout ce qu'il y a dans l'appli", "Un plan que je fais à partir de ta vraie semaine", "Tes mouvements corrigés en vidéo", "Un point chaque semaine", "Tes questions, et c'est moi qui réponds"], `<a class="btn btn-l btn-clair" href="${LINKS.audit}">Réserver mon audit</a>`, "30 min en visio, sans frais. Si je peux pas t'aider, je te le dis.")}
+        ${carte("o-moi", "Avec l'appli et moi", "6 mois, ensemble", ["Tout ce qu'il y a dans l'appli", "Un plan que je fais pour ton emploi du temps", "Tes mouvements corrigés en vidéo", "Un point chaque semaine", "Tes questions, et c'est moi qui réponds"], `<a class="btn btn-l btn-clair" href="${LINKS.audit}">Réserver mon audit</a>`, "30 min en visio, sans frais. Si je peux pas t'aider, je te le dis.")}
       </div>
     </section>`;
 

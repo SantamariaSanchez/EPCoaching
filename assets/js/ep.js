@@ -57,7 +57,7 @@
   }), { threshold: 0.45 });
   $$("[data-scene]").forEach((s) => vue.observe(s));
 
-  // « Ta semaine déborde ? » : 3 semaines, le plan suit.
+  // « T’as pas le temps cette semaine ? » : 3 semaines, le plan suit.
   const choix = $("[data-choix]"), agenda = $("[data-agenda]"), mot = $("[data-agenda-m]");
   if (choix) {
     const TXT = {
