@@ -20,7 +20,7 @@ Style dans `assets/css/ep.css`, mouvements dans `assets/js/ep.js` (satin calcul�
 
 ## Règles
 
-- La cible : femmes de 18 ans et plus qui débutent la muscu. On parle à une seule personne, avec ses mots.
+- La cible : toute personne de 18 ans et plus qui va à la salle et n'arrive pas à son objectif, femme ou homme. On parle à une seule personne, avec ses mots.
 - Aucun résultat ni délai garanti, aucun témoignage inventé, aucun prix (il se donne pendant l'audit).
 - Aucune liste de guides : un guide s'ouvre par son lien, reçu après un commentaire.
 - L'audit est « sans frais ».

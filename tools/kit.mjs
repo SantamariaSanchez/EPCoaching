@@ -1,6 +1,9 @@
 // Petits outils partagés par le générateur : échappement, liens, icônes.
 export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** Bouton d'inscription et ce qu'il donne, écrit dessous : le même partout. */
+export const NOTE = "60 jours gratuits, sans carte bancaire";
+
 /** "/faq/" vu depuis "/a-propos/" devient "../faq/". */
 export function resolve(href, from) {
   const up = "../".repeat(from.split("/").filter(Boolean).length);
@@ -12,6 +15,7 @@ const LINE = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/>',
   whatsapp: '<path d="M4 20l1.2-4A8.5 8.5 0 1 1 8.3 19z"/><path d="M9 8.3c-.6.7-.5 2 .6 3.5 1.2 1.6 2.7 2.7 4.2 2.8.8 0 1.5-.5 1.7-1.2l-2-1.1-.9.9c-1-.4-1.8-1.2-2.3-2.2l.8-.9-.9-1.9z" fill="currentColor" stroke="none"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  play: '<path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/>',
   pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
 };
 export const icon = (n) => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LINE[n]}</svg>`;
