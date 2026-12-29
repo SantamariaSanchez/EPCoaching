@@ -36,8 +36,8 @@ const film = `
       <p class="lead">Regarde comment ça se passe avec l'appli.</p>
       <div class="film-c" data-film>
         <video controls playsinline preload="none" aria-label="Vidéo de présentation de l'appli EP Coaching, avec tout le texte à l'écran">
-          <source src="assets/video/ep-coaching-v5-haut.mp4" type="video/mp4" media="(max-width: 720px)" />
-          <source src="assets/video/ep-coaching-v5.mp4" type="video/mp4" />
+          <source src="assets/video/ep-coaching-v6-haut.mp4" type="video/mp4" media="(max-width: 720px)" />
+          <source src="assets/video/ep-coaching-v6.mp4" type="video/mp4" />
         </video>
         <button type="button" data-film-go><picture><source srcset="assets/video/ep-coaching-v5-haut.webp" media="(max-width: 720px)" width="720" height="1280" /><img src="assets/video/ep-coaching-v5.webp" alt="" width="1280" height="720" loading="lazy" /></picture><span>${icon("play")}Voir la vidéo, 1 min 20</span></button>
       </div>

@@ -250,7 +250,7 @@ const Fin: React.FC = () => {
   );
 };
 
-const ACCENTS: Record<string, string[]> = { "0-0": ["quelle", "machine"], "0-1": ["tout", "le", "monde"], "0-2": ["tapis"], "1-1": ["lâches", "tout"], "2-0": ["montré"], "3-0": ["débutent"], "3-1": ["programme", "repas"], "4-0": ["quelle", "machine"], "4-1": ["valides"], "4-2": ["combien"], "5-0": ["pizza", "tiramisu"], "5-1": ["compte"], "5-2": ["coches"], "6-0": ["moins", "de", "séances"], "6-1": ["remontes"], "7-0": ["bouge", "pas"], "7-1": ["plus", "lourd"], "8-0": ["emmanuel"], "8-1": ["lui-même", "luimême"], "8-2": ["corriger"], "8-3": ["lui"], "8-4": ["sans", "frais"], "9-0": ["60", "jours", "gratuits"], "9-1": ["ce", "soir"] };
+const ACCENTS: Record<string, string[]> = { "0-0": ["quelle", "machine"], "0-1": ["tout", "le", "monde"], "0-2": ["tapis"], "1-1": ["lâches", "tout"], "2-0": ["montré"], "3-0": ["objectif"], "3-1": ["programme", "repas"], "4-0": ["quelle", "machine"], "4-1": ["valides"], "4-2": ["combien"], "5-0": ["pizza", "tiramisu"], "5-1": ["compte"], "5-2": ["coches"], "6-0": ["moins", "de", "séances"], "6-1": ["remontes"], "7-0": ["bouge", "pas"], "7-1": ["plus", "lourd"], "8-0": ["emmanuel"], "8-1": ["lui-même", "luimême"], "8-2": ["corriger"], "8-3": ["lui"], "8-4": ["sans", "frais"], "9-0": ["60", "jours", "gratuits"], "9-1": ["ce", "soir"] };
 
 const Son: React.FC<{ a: number; src: string; v: number; d?: number }> = ({ a, src, v, d = 1 }) => <Sequence from={Math.max(0, Math.round(a * IPS))} durationInFrames={Math.round(d * IPS)} layout="none"><Audio src={staticFile(`sfx/${src}.mp3`)} volume={v} /></Sequence>;
 

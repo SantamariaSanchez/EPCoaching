@@ -1,6 +1,6 @@
 # VSL EP Coaching (motion design, Remotion)
 
-## La vidéo en ligne : v5 (25/12/2026), 81 s
+## La vidéo en ligne : v5, phrase pour tout le monde (29/12/2026), 81 s, fichiers `ep-coaching-v6`
 
 Une couchée (`Vsl5Large`, 1920 × 1080) et une debout (`Vsl5Haut`, 1080 × 1920), même film : `src/v5/`.
 La bille rose, c'est elle : elle traverse toutes les scènes (`bille.tsx`). Le temps vient de la voix (`voix.json`), jamais d'un chiffre posé à la main.
