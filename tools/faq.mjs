@@ -8,6 +8,7 @@ export const FAQ = [
   { home: true, q: "Et si je rate une semaine ?", a: "L'appli te propose moins de séances et un suivi plus simple, puis tu remontes quand ça va mieux. Rater une semaine arrive à tout le monde." },
   { home: true, q: "Faut-il une salle de sport ?", a: "C'est l'idéal, parce que les machines guident le mouvement. Si tu t'entraînes à la maison, tu l'indiques dans les questions et ton programme part du matériel que tu as." },
   { home: true, q: "Faut-il installer quelque chose ?", a: "Non. L'appli s'ouvre dans ton navigateur, et tu peux l'ajouter à ton écran d'accueil comme les autres." },
+  { home: true, q: "Quand est-ce que tu me diras non ?", a: "Quand tu veux un résultat garanti en quelques semaines, parce que personne ne peut te le promettre. Quand ton plan actuel marche : garde-le. Et quand tu as une douleur qui dure, une maladie, ou que manger te fait souffrir : là, ton médecin passe d'abord." },
   { home: true, q: "Combien coûte le coaching ?", a: "On en parle pendant l'audit, une fois que j'ai compris où tu en es et si je peux t'aider. L'audit est sans frais, et tu décides ensuite, à ton rythme." },
   { q: "J'ai peur de prendre trop de muscle.", a: "Cela n'arrive pas par accident. Prendre beaucoup de muscle demande des années de travail très précis, et tu peux changer ton programme quand tu veux." },
   { q: "Où se passe le coaching ?", a: "En ligne, partout en France. J'habite à Annecy, et ton programme, tes repas, tes messages et ton point de la semaine sont dans l'appli EP Coaching." },
