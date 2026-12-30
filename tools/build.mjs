@@ -60,7 +60,7 @@ function footer(path) {
       <a href="${r("/")}" aria-label="EP Coaching, accueil"><img src="${r("/assets/img/logo.webp")}" alt="" width="73" height="40" loading="lazy" /></a>
       <ul class="foot-social">${SOCIALS.map(([k, n, u]) => `<li><a href="${u}" target="_blank" rel="noopener me" aria-label="${n}">${social(k)}</a></li>`).join("")}</ul>
       <nav class="foot-links" aria-label="Pages">
-        <a href="${r("/a-propos/")}">À propos</a><a href="${r("/faq/")}">Questions</a><a href="${APP}/reponses">Réponses muscu</a><a href="${r("/contact/")}">Contact</a><a href="${r("/securite/")}">Tes données</a><a href="${r("/legal/mentions-legales/")}">Mentions légales</a><a href="${LINKS.privacy}">Confidentialité</a><a href="${LINKS.cgv}">CGV</a><a href="${r("/legal/cookies/")}">Cookies</a>
+        <a href="${r("/a-propos/")}">À propos</a><a href="${r("/faq/")}">Questions</a><a href="${APP}/reponses">Réponses musculation</a><a href="${r("/contact/")}">Contact</a><a href="${r("/securite/")}">Tes données</a><a href="${r("/legal/mentions-legales/")}">Mentions légales</a><a href="${LINKS.privacy}">Confidentialité</a><a href="${LINKS.cgv}">CGV</a><a href="${r("/legal/cookies/")}">Cookies</a>
       </nav>
       <p>© ${BUILD_DATE.slice(0, 4)} EP Coaching, ${LEGAL_NAME} EI, Annecy</p>
     </div>
@@ -151,7 +151,7 @@ const homeFaq = FAQ.filter((f) => f.home);
 emit({
   path: "/", cls: "home",
   title: "Emmanuel Santamaria Sanchéz, coach sportif en ligne",
-  description: "Tu vas à la salle et t'arrives pas à ton objectif ? Ton programme, tes repas et tes progrès dans une seule appli. 60 jours gratuits, sans carte bancaire.",
+  description: "Tu t'entraînes et tu veux que ça se voie : ton programme, tes repas et tes progrès dans une seule appli, avec ou sans coach. 60 jours gratuits, sans carte bancaire.",
   body: homeBody({ faq: faqHtml(homeFaq), contact: contactList }),
   ld: [faqLd(homeFaq), { "@context": "https://schema.org", "@type": "WebSite", name: "EP Coaching", url: BASE, inLanguage: "fr-FR" }],
 });
@@ -159,14 +159,14 @@ emit({
 // ── Pages utiles ─────────────────────────────────────────────────────────
 emit({
   path: "/a-propos/", title: `${NAME}, EP Coaching (${LEGAL_NAME} EI)`,
-  description: `Coach en musculation et nutrition né en Colombie, installé à Annecy. Il aide en ligne ceux qui vont à la salle et n'arrivent pas à leur objectif.`,
+  description: `Coach en musculation et nutrition né en Colombie, installé à Annecy. Il accompagne en ligne les personnes qui s'entraînent et veulent enfin voir leurs résultats.`,
   body: `<article class="doc doc-photo"><img src="../assets/img/emmanuel-santamaria-sanchez.webp" alt="${NAME} au bord du lac d'Annecy" width="537" height="671" />
     <div><h1>${NAME}</h1>
     <p class="doc-lead">Coach en musculation et nutrition, fondateur d'EP Coaching.</p>
-    <p>Tu vas à la salle, tu fais des efforts, et t'as pas ce que tu veux. Perdre du gras, prendre du muscle, reprendre après un arrêt : je t'aide à y arriver, sans t'interdire de vivre.</p>
-    <p>Le régime où tu supprimes tout, le programme parfait que tu tiens 3&nbsp;semaines : j'en veux pas. Je préfère un plan plus simple, que tu fais vraiment, et on l'adapte quand ta semaine change.</p>
-    <p>T'as pas besoin d'attendre que tout soit parfait pour commencer.</p>
-    <p>De mon côté je m'entraîne pour monter sur scène en 2028, en Classic Physique. C'est long, et ça m'apprend tous les jours ce que je te demande : avancer sans te punir.</p>
+    <p>J'aide les personnes qui s'entraînent sans obtenir ce qu'elles veulent : perdre du gras, prendre du muscle, reprendre après un arrêt. L'objectif est un corps harmonieux, et la confiance qui revient avec.</p>
+    <p>Un régime qui supprime tout ou un programme parfait tenu 3&nbsp;semaines ne changent pas grand-chose. Je préfère un plan plus simple, que tu suis vraiment, et que l'on adapte quand ta semaine change.</p>
+    <p>Je suis né en Colombie, je vis à Annecy et je m'entraîne depuis mes 14 ans. Je prépare la scène en Classic Physique, objectif 2028. C'est long, et cela m'apprend chaque jour ce que je te demande&nbsp;: avancer sans te punir.</p>
+    <p>Tu n'as pas besoin d'attendre que tout soit parfait pour commencer.</p>
     <dl class="faits"><div><dt>Né à</dt><dd>Girardota, Colombie</dd></div><div><dt>Vit à</dt><dd>Annecy, bientôt Paris</dd></div><div><dt>Parle</dt><dd>Français et espagnol</dd></div><div><dt>Entreprise</dt><dd>EP Coaching<br />${LEGAL_NAME}&nbsp;EI</dd></div></dl>
     <p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}</div></article>`,
   ld: [{ "@context": "https://schema.org", "@type": "ProfilePage", url: BASE + "a-propos/", mainEntity: { "@id": PERSON["@id"] } }],
@@ -182,8 +182,8 @@ const ANSWERS = [
   ["seance-de-30-minutes", "Une séance de 30 minutes, ça vaut le coup ?"],
 ];
 const answersHtml = `<h2>Les réponses en détail</h2><ul class="answers">${ANSWERS.map(([slug, q]) => `<li><a href="${APP}/reponses/${slug}">${esc(q)}</a></li>`).join("")}</ul>`;
-emit({ path: "/faq/", title: "Questions fréquentes sur le coaching EP", description: "Débuter la muscu, manger sans tout peser, rater une semaine, le prix, l'audit : les réponses d'Emmanuel.", body: doc("Tes questions", "", faqHtml(FAQ) + answersHtml), ld: [faqLd(FAQ)] });
-emit({ path: "/contact/", title: "Contacter Emmanuel, EP Coaching", description: "Écris à Emmanuel sur WhatsApp, par email ou par téléphone, ou réserve un audit de 30 minutes en visio, sans frais.", body: doc("On en parle ?", "Écris-moi où tu préfères. Pour un vrai point sur ta situation, réserve l'audit : 30 minutes en visio, sans frais.", `<p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}<p class="doc-small">Un souci avec l'appli ? <a href="${LINKS.support}">Ouvre l'assistance</a>.</p>`), ld: [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact EP Coaching", url: BASE + "contact/" }] });
+emit({ path: "/faq/", title: "Questions fréquentes sur le coaching EP", description: "Débuter la musculation, manger sans tout peser, rater une semaine, le prix, l'audit : les réponses d'Emmanuel.", body: doc("Tes questions", "", faqHtml(FAQ) + answersHtml), ld: [faqLd(FAQ)] });
+emit({ path: "/contact/", title: "Contacter Emmanuel, EP Coaching", description: "Écris à Emmanuel sur WhatsApp, par email ou par téléphone, ou réserve un audit de 30 minutes en visio, sans frais.", body: doc("Parlons de ton objectif", "Écris-moi où tu préfères. Pour un vrai point sur ta situation, réserve l'audit : 30 minutes en visio, sans frais.", `<p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}<p class="doc-small">Un problème avec l'appli ? <a href="${LINKS.support}">Ouvre l'assistance</a>.</p>`), ld: [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact EP Coaching", url: BASE + "contact/" }] });
 emit({
   path: "/securite/", title: "Tes données dans l'appli EP Coaching", description: "Accès cloisonnés, photos privées, connexion chiffrée, données hébergées dans l'Union européenne.",
   body: doc("Tes données restent à toi", "", `<h2>Qui voit quoi</h2><p>Tu vois tes données, et ton coach voit celles de ses clients. Cette règle est appliquée directement dans la base de données.</p>
