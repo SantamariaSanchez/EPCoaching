@@ -57,13 +57,13 @@
   }), { threshold: 0.45 });
   $$("[data-scene]").forEach((s) => vue.observe(s));
 
-  // « Ta semaine déborde ? » : 3 semaines, le plan suit.
+  // « Ta semaine change, ton plan suit » : 3 semaines.
   const choix = $("[data-choix]"), agenda = $("[data-agenda]"), mot = $("[data-agenda-m]");
   if (choix) {
     const TXT = {
-      ok: "3 séances de 45 minutes. On y va.",
-      dur: "On garde 2 séances, les plus utiles, là où t'as de la place. Le reste attend.",
-      zero: "On reprend doucement : 1 séance, une marche, et tu notes juste ce que tu manges.",
+      ok: "3 séances de 45 minutes, sur tes jours libres.",
+      dur: "2 séances, les plus utiles, là où tu as de la place. Le reste attend.",
+      zero: "On reprend en douceur : 1 séance, une marche, et tes repas en une phrase.",
     };
     const pose = () => { const b = $('[aria-pressed="true"]', choix); choix.style.setProperty("--x", b.offsetLeft + "px"); choix.style.setProperty("--w", b.offsetWidth + "px"); };
     choix.addEventListener("click", (e) => {

@@ -1,6 +1,6 @@
 // Réglages du site : une seule source pour les liens, le nom et les coordonnées.
-// Changer de domaine un jour (CNAME) : modifier BASE, puis `node tools/build.mjs`.
-export const BASE = "https://santamariasanchez.github.io/EPCoaching/";
+// Le domaine est dans CNAME. Le changer : CNAME et BASE, puis `node tools/build.mjs`.
+export const BASE = "https://coachingep.com/";
 export const APP = "https://ep-coaching.vercel.app";
 export const BUILD_DATE = process.env.SITE_DATE || new Date().toISOString().slice(0, 10);
 

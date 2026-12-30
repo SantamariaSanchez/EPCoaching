@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://santamariasanchez.github.io/EPCoaching/sitemap.xml
+Sitemap: https://coachingep.com/sitemap.xml
