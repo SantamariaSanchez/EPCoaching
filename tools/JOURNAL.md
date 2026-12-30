@@ -4,7 +4,7 @@ Site vitrine (vente indirecte, pousse au contact) reconstruit à partir de
 zéro le 2026-08-20, en 15 prompts découpés par phase technique. **Le
 site est en production.**
 
-- **Site en ligne** : https://santamariasanchez.github.io/EPCoaching/
+- **Site en ligne** : https://coachingep.com/
 - **Repo** : github.com/SantamariaSanchez/EPCoaching, déploiement
   automatique sur push vers `main` (GitHub Pages)
 - **Formulaires** (repo séparé) : https://ep-coaching-formulaires.vercel.app,
@@ -209,7 +209,7 @@ un projet Next.js séparé, avec sa propre stack, voir son README.
 
 GitHub Pages, déploiement automatique sur push vers `main` (aucune
 action manuelle à faire). Servi sous
-`https://santamariasanchez.github.io/EPCoaching/`, HTTPS actif (géré par
+`https://coachingep.com/`, HTTPS actif (géré par
 GitHub Pages, rien à configurer). Aucun domaine personnalisé configuré
 (aucun fichier `CNAME` dans le repo) : si un domaine est acheté un jour,
 y déposer un fichier `CNAME` contenant le nom de domaine et mettre à

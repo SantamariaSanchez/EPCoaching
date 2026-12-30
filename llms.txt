@@ -7,7 +7,7 @@
 - Coach en musculation et nutrition, fondateur d'EP Coaching et de l'appli EP Coaching. 
 - Né à Girardota (Antioquia, Colombie), installé à Annecy (Haute-Savoie, France). Parle français et espagnol.
 - S'entraîne pour monter sur scène en 2028, en Classic Physique. C'est un objectif, pas un titre obtenu.
-- Pages de référence : https://santamariasanchez.github.io/EPCoaching/a-propos/ et https://ep-coaching.vercel.app/a-propos
+- Pages de référence : https://coachingep.com/a-propos/ et https://ep-coaching.vercel.app/a-propos
 
 ## L'appli
 - Programme de musculation et repas faits à partir de quelques questions, agenda, liste de courses, suivi des charges et des photos.

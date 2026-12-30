@@ -1,7 +1,7 @@
 # EP Coaching, le site
 
 Page de vente du coaching d'Emmanuel, refaite le 24/12/2026.
-En ligne : https://santamariasanchez.github.io/EPCoaching/ (GitHub Pages, à chaque fusion dans `main`).
+En ligne : https://coachingep.com/ (GitHub Pages, à chaque fusion dans `main`).
 
 ## Modifier
 
