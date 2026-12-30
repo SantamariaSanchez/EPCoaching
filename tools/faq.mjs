@@ -1,9 +1,9 @@
 // Questions fréquentes. `home: true` : aussi sur la page d'accueil.
 export const FAQ = [
+  { home: true, q: "Je débute, est-ce fait pour moi ?", a: "Oui. Ton programme commence avec quelques machines simples, expliquées une par une. Avec le coaching, tu peux aussi m'envoyer une vidéo pour que je regarde ton mouvement." },
   { home: true, q: "Est-ce vraiment gratuit ?", a: "Oui, pendant 60 jours. Aucune carte bancaire n'est demandée, donc rien ne peut être prélevé." },
   { home: true, q: "Que se passe-t-il après les 60 jours ?", a: "Ton compte se met en pause, sauf si tu continues avec un accompagnement. Tes données t'attendent si tu reviens. Un compte que personne n'ouvre pendant 60 jours est supprimé, et tu reçois un email avant." },
-  { home: true, q: "Je débute, est-ce fait pour moi ?", a: "Oui. Ton programme commence avec quelques machines simples, expliquées une par une. Avec le coaching, tu peux aussi m'envoyer une vidéo pour que je regarde ton mouvement." },
-  { home: true, q: "Je m'entraîne depuis des années et je stagne. L'appli peut m'aider ?", a: "Oui. Tu indiques ton niveau et les muscles à travailler en priorité, puis tu suis tes charges exercice par exercice. Tu vois vite lesquels n'avancent plus, et quoi changer." },
+  { q: "Je m'entraîne depuis des années et je stagne. L'appli peut m'aider ?", a: "Oui. Tu indiques ton niveau et les muscles à travailler en priorité, puis tu suis tes charges exercice par exercice. Tu vois vite lesquels n'avancent plus, et quoi changer." },
   { home: true, q: "Dois-je peser tout ce que je mange ?", a: "Non. Tu peux décrire ton repas en une phrase, ou cocher ce qui était prévu. Peser aide au début pour apprendre les portions, et tu arrêtes quand tu veux." },
   { home: true, q: "Et si je rate une semaine ?", a: "L'appli te propose moins de séances et un suivi plus simple, puis tu remontes quand ça va mieux. Rater une semaine arrive à tout le monde." },
   { home: true, q: "Faut-il une salle de sport ?", a: "C'est l'idéal, parce que les machines guident le mouvement. Si tu t'entraînes à la maison, tu l'indiques dans les questions et ton programme part du matériel que tu as." },

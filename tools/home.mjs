@@ -1,5 +1,6 @@
 // La page de vente. But : créer un compte dans l'appli. 2e choix : l'audit.
-// Une seule idée, que chaque bloc prouve : tu fais déjà les efforts, il leur manque un plan.
+// À qui : quelqu'un qui débute, qui doute de son corps et qui a envie de changer (bio d'Emmanuel).
+// Une seule idée, que chaque bloc prouve : on te montre par où commencer.
 // Français écrit (« tu n'as pas »), jamais la langue parlée des reels. On parle de la personne avant de parler de nous.
 // Un écran = une idée. Le même bouton revient après chaque grand bloc, avec ce
 // qu'il donne écrit dessous. Jamais de faux avis, de faux chiffre ni d'urgence.
@@ -17,8 +18,8 @@ const hero = `
       <div class="hero-in">
         <div class="hero-txt">
           <p class="hero-qui">Appli et coaching sportif en ligne</p>
-          <h1><span>Tu t'entraînes.</span> <span>Il est temps</span> <span>que ça se voie.</span></h1>
-          <p class="lead">Un programme et des repas construits sur ton objectif, ton niveau et tes vraies semaines. Tu suis ton plan, et tu vois ce qui avance.</p>
+          <h1><span>Tu veux changer.</span> <span>Voilà par où</span> <span>commencer.</span></h1>
+          <p class="lead">Un programme et des repas faits pour toi, même si tu n'as jamais touché une machine. Pour construire un corps harmonieux, et reprendre confiance en toi.</p>
           <div class="acts">
             ${go()}
             <span class="acts-note">${NOTE.replace(", ", ", <br />")}</span>
@@ -35,17 +36,17 @@ const hero = `
 // Le problème, dit avec ce que la personne vit. C'est l'idée de toute la page.
 const probleme = `
     <section class="manque">
-      <h2>Tu fais déjà les efforts. Il&nbsp;leur manque un plan.</h2>
+      <h2>Personne ne t'a montré par où commencer</h2>
       <ul>
-        <li><h3>À la salle</h3><p>Tu refais les mêmes machines avec les mêmes charges, et tu changes de programme dès que tu doutes.</p></li>
-        <li><h3>À table</h3><p>Tu fais attention toute la semaine. Le dimanche soir, tu ne sais plus où tu en es.</p></li>
-        <li><h3>Dans ta tête</h3><p>Tu te demandes si tu progresses, et personne n'est là pour te répondre.</p></li>
+        <li><h3>À la salle</h3><p>Tu regardes les machines, et tu as l'impression que tout le monde sait s'en servir sauf toi.</p></li>
+        <li><h3>À table</h3><p>Un conseil interdit le pain, le suivant dit l'inverse. Tu te prives quelques jours, puis tu lâches.</p></li>
+        <li><h3>Devant le miroir</h3><p>Tu prends le haut le plus large et tu évites les photos. Tu aimerais juste te sentir bien.</p></li>
       </ul>
     </section>`;
 
 const film = `
     <section class="film" id="video">
-      <h2>Regarde ton plan en action</h2>
+      <h2>Avec un plan, tu sais quoi faire</h2>
       <p class="lead">L'appli en 1 minute 20.</p>
       <div class="film-c" data-film>
         <video controls playsinline preload="none" aria-label="Vidéo de présentation de l'appli EP Coaching, avec tout le texte à l'écran">

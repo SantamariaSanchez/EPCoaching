@@ -151,7 +151,7 @@ const homeFaq = FAQ.filter((f) => f.home);
 emit({
   path: "/", cls: "home",
   title: "Emmanuel Santamaria Sanchéz, coach sportif en ligne",
-  description: "Tu t'entraînes et tu veux que ça se voie : ton programme, tes repas et tes progrès dans une seule appli, avec ou sans coach. 60 jours gratuits, sans carte bancaire.",
+  description: "Tu veux changer et tu ne sais pas par où commencer ? Ton programme, tes repas et tes progrès dans une seule appli. 60 jours gratuits, sans carte bancaire.",
   body: homeBody({ faq: faqHtml(homeFaq), contact: contactList }),
   ld: [faqLd(homeFaq), { "@context": "https://schema.org", "@type": "WebSite", name: "EP Coaching", url: BASE, inLanguage: "fr-FR" }],
 });
@@ -159,11 +159,11 @@ emit({
 // ── Pages utiles ─────────────────────────────────────────────────────────
 emit({
   path: "/a-propos/", title: `${NAME}, EP Coaching (${LEGAL_NAME} EI)`,
-  description: `Coach en musculation et nutrition né en Colombie, installé à Annecy. Il accompagne en ligne les personnes qui s'entraînent et veulent enfin voir leurs résultats.`,
+  description: `Coach en musculation et nutrition né en Colombie, installé à Annecy. Il accompagne en ligne les personnes qui débutent la musculation et veulent reprendre confiance en elles.`,
   body: `<article class="doc doc-photo"><img src="../assets/img/emmanuel-santamaria-sanchez.webp" alt="${NAME} au bord du lac d'Annecy" width="537" height="671" />
     <div><h1>${NAME}</h1>
     <p class="doc-lead">Coach en musculation et nutrition, fondateur d'EP Coaching.</p>
-    <p>J'aide les personnes qui s'entraînent sans obtenir ce qu'elles veulent : perdre du gras, prendre du muscle, reprendre après un arrêt. L'objectif est un corps harmonieux, et la confiance qui revient avec.</p>
+    <p>J'aide les personnes qui débutent, ou qui recommencent, à construire un corps harmonieux et à reprendre confiance. Tu n'as besoin d'aucune base pour venir me voir.</p>
     <p>Un régime qui supprime tout ou un programme parfait tenu 3&nbsp;semaines ne changent pas grand-chose. Je préfère un plan plus simple, que tu suis vraiment, et que l'on adapte quand ta semaine change.</p>
     <p>Je suis né en Colombie, je vis à Annecy et je m'entraîne depuis mes 14 ans. Je prépare la scène en Classic Physique, objectif 2028. C'est long, et cela m'apprend chaque jour ce que je te demande&nbsp;: avancer sans te punir.</p>
     <p>Tu n'as pas besoin d'attendre que tout soit parfait pour commencer.</p>
@@ -224,7 +224,7 @@ const urls = [...pages.map((p) => `  <url><loc>${BASE}${p.slice(1)}</loc><lastmo
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 writeFileSync(join(ROOT, "llms.txt"), `# EP Coaching
 
-> Coaching en ligne de 6 mois en musculation et nutrition avec ${NAME}, coach installé à Annecy. Pour les femmes et les hommes de 18 ans et plus qui vont à la salle et n'arrivent pas à leur objectif.
+> Coaching en ligne de 6 mois en musculation et nutrition avec ${NAME}, coach installé à Annecy. Pour les femmes et les hommes de 18 ans et plus qui débutent ou recommencent la musculation et veulent reprendre confiance en eux.
 
 ## Qui est ${NAME}
 - Nom légal : ${LEGAL_NAME}. L'entreprise EP Coaching est à ce nom.
