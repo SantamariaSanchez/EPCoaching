@@ -267,6 +267,9 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.028em; line-height: 1
 .doc .btn { margin-top: 18px; color: #fff; }
 .doc .ways { justify-content: flex-start; margin: 20px 0 0 -16px; }
 .doc .faq p { margin-top: 0; }
+.doc .answers { margin: 6px 0 0; padding: 0; list-style: none; }
+.doc .answers a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.doc .answers a:hover { color: var(--rose); }
 .doc-small { font-size: 15px; }
 .faits { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin: 26px 0 8px; }
 .faits dt { font-size: 14px; color: var(--ink2); }

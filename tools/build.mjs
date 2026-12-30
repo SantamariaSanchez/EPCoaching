@@ -60,7 +60,7 @@ function footer(path) {
       <a href="${r("/")}" aria-label="EP Coaching, accueil"><img src="${r("/assets/img/logo.webp")}" alt="" width="73" height="40" loading="lazy" /></a>
       <ul class="foot-social">${SOCIALS.map(([k, n, u]) => `<li><a href="${u}" target="_blank" rel="noopener me" aria-label="${n}">${social(k)}</a></li>`).join("")}</ul>
       <nav class="foot-links" aria-label="Pages">
-        <a href="${r("/a-propos/")}">À propos</a><a href="${r("/faq/")}">Questions</a><a href="${r("/contact/")}">Contact</a><a href="${r("/securite/")}">Tes données</a><a href="${r("/legal/mentions-legales/")}">Mentions légales</a><a href="${LINKS.privacy}">Confidentialité</a><a href="${LINKS.cgv}">CGV</a><a href="${r("/legal/cookies/")}">Cookies</a>
+        <a href="${r("/a-propos/")}">À propos</a><a href="${r("/faq/")}">Questions</a><a href="${APP}/reponses">Réponses muscu</a><a href="${r("/contact/")}">Contact</a><a href="${r("/securite/")}">Tes données</a><a href="${r("/legal/mentions-legales/")}">Mentions légales</a><a href="${LINKS.privacy}">Confidentialité</a><a href="${LINKS.cgv}">CGV</a><a href="${r("/legal/cookies/")}">Cookies</a>
       </nav>
       <p>© ${BUILD_DATE.slice(0, 4)} EP Coaching, ${LEGAL_NAME} EI, Annecy</p>
     </div>
@@ -171,7 +171,18 @@ emit({
     <p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}</div></article>`,
   ld: [{ "@context": "https://schema.org", "@type": "ProfilePage", url: BASE + "a-propos/", mainEntity: { "@id": PERSON["@id"] } }],
 });
-emit({ path: "/faq/", title: "Questions fréquentes sur le coaching EP", description: "Débuter la muscu, manger sans tout peser, rater une semaine, le prix, l'audit : les réponses d'Emmanuel.", body: doc("Tes questions", "", faqHtml(FAQ)), ld: [faqLd(FAQ)] });
+// Les réponses détaillées vivent sur l'appli : des liens directs, pour la personne et pour Google.
+const ANSWERS = [
+  ["musculation-2-fois-par-semaine", "La musculation 2 fois par semaine, ça suffit ?"],
+  ["premiere-fois-a-la-salle-de-sport", "Ta première fois à la salle de sport"],
+  ["musculation-combien-de-temps-resultats", "En combien de temps la musculation se voit ?"],
+  ["perdre-du-gras-et-prendre-du-muscle", "Perdre du gras et prendre du muscle en même temps"],
+  ["poids-qui-ne-bouge-pas", "Mon poids ne bouge pas : c'est du muscle ou du gras ?"],
+  ["stagner-en-musculation", "Je stagne en musculation, je fais quoi ?"],
+  ["seance-de-30-minutes", "Une séance de 30 minutes, ça vaut le coup ?"],
+];
+const answersHtml = `<h2>Les réponses en détail</h2><ul class="answers">${ANSWERS.map(([slug, q]) => `<li><a href="${APP}/reponses/${slug}">${esc(q)}</a></li>`).join("")}</ul>`;
+emit({ path: "/faq/", title: "Questions fréquentes sur le coaching EP", description: "Débuter la muscu, manger sans tout peser, rater une semaine, le prix, l'audit : les réponses d'Emmanuel.", body: doc("Tes questions", "", faqHtml(FAQ) + answersHtml), ld: [faqLd(FAQ)] });
 emit({ path: "/contact/", title: "Contacter Emmanuel, EP Coaching", description: "Écris à Emmanuel sur WhatsApp, par email ou par téléphone, ou réserve un audit de 30 minutes en visio, sans frais.", body: doc("On en parle ?", "Écris-moi où tu préfères. Pour un vrai point sur ta situation, réserve l'audit : 30 minutes en visio, sans frais.", `<p><a class="btn" href="${LINKS.audit}">Réserver mon audit</a></p>${contactList}<p class="doc-small">Un souci avec l'appli ? <a href="${LINKS.support}">Ouvre l'assistance</a>.</p>`), ld: [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact EP Coaching", url: BASE + "contact/" }] });
 emit({
   path: "/securite/", title: "Tes données dans l'appli EP Coaching", description: "Accès cloisonnés, photos privées, connexion chiffrée, données hébergées dans l'Union européenne.",
@@ -205,7 +216,12 @@ for (const [from, to] of Object.entries(redirects)) {
   write(from, `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><title>EP Coaching</title><meta name="robots" content="noindex" /><link rel="canonical" href="${target}" /><meta http-equiv="refresh" content="0; url=${target}" /></head><body><p><a href="${target}">Continuer vers EP Coaching</a></p></body></html>\n`);
 }
 
-writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${BASE}${p.slice(1)}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+// Le plan du site liste aussi les pages publiques de l'appli : les 2 adresses sont vérifiées
+// dans Google Search Console, qui accepte alors un seul plan pour les 2. Le 30/12/2026, Google
+// ne connaissait que 2 pages de l'appli sur 23. Une page ajoutée à l'appli : tools/app-pages.json.
+const appPages = JSON.parse(readFileSync(join(ROOT, "tools/app-pages.json"), "utf8"));
+const urls = [...pages.map((p) => `  <url><loc>${BASE}${p.slice(1)}</loc><lastmod>${BUILD_DATE}</lastmod></url>`), ...appPages.map((p) => `  <url><loc>${APP}${p}</loc></url>`)];
+writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 writeFileSync(join(ROOT, "llms.txt"), `# EP Coaching
 
 > Coaching en ligne de 6 mois en musculation et nutrition avec ${NAME}, coach installé à Annecy. Pour les femmes et les hommes de 18 ans et plus qui vont à la salle et n'arrivent pas à leur objectif.
