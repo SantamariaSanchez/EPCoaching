@@ -163,7 +163,7 @@ const emmanuel = `
           <p>C'est ce que je t'aide à construire. Je m'appelle Emmanuel Santamaria Sanchéz, je suis coach sportif en ligne et j'ai créé l'appli EP Coaching.</p>
           <p>On commence par ta vie : ton travail, ta famille, ce que tu as déjà essayé. Ensuite je construis un plan que tu peux vraiment suivre, sorties et imprévus compris.</p>
           <p>Je m'entraîne depuis mes 14 ans et je prépare la scène en Classic Physique, objectif 2028. Ce que je te demande, je le fais aussi.</p>
-          <p class="mots"><span>Hypersensibilité</span><span>Harmonie</span><span>Empathie</span></p>
+          <p class="mots"><span>Hypersensibilité</span><span>Empathie</span><span>Équilibre</span></p>
         </div>
       </div>
     </section>`;
